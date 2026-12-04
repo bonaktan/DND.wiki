@@ -11,6 +11,9 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.game.Item](#api-5fd7ebbf011a74086468)
 - [org.AngelosAura.app.game.Mob.Stats](#api-bc6875fdf774a10de424)
 - [org.AngelosAura.app.game.Mob](#api-dbc2524067db8988bfb1)
+- [org.AngelosAura.app.game.TileCollisions.Hitbox](#api-6e9ae497e52c54fec63c)
+- [org.AngelosAura.app.game.TileCollisions.MobCollisions](#api-a1567b89b17079e512d2)
+- [org.AngelosAura.app.game.TileCollisions](#api-789d42197de480366677)
 - [org.AngelosAura.app.game.content.GameAssets.ItemArtwork](#api-80beba60a71cc5865250)
 - [org.AngelosAura.app.game.content.GameAssets](#api-cf941207b9366acefcee)
 - [org.AngelosAura.app.game.mob.Cat](#api-6c2c1cdeaefa62c44a71)
@@ -154,6 +157,14 @@ Generated from the project's Java API.
 <h3>RENDER_FPS</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a></span>&nbsp;<span class="element-name">RENDER_FPS</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1511ebbedcb9efa9d4c0"></a><section class="detail">
+<h3>RENDER_VSYNC</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a></span>&nbsp;<span class="element-name">RENDER_VSYNC</span></div>
 </div>
 </section>
 </li>
@@ -596,6 +607,18 @@ not permitted.)</div>
 </div>
 </section>
 </li>
+<li>
+<a name="api-76ed89d974ba3f4fd8ad"></a><section class="detail">
+<h3>GameSession</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GameSession</span><wbr><span class="parameters">(int&nbsp;columns,
+ int&nbsp;rows,
+ <a href="#api-085a87ecf3e853ec1606" title="class in org.AngelosAura.app">GameTuning</a>&nbsp;tuning,
+ <a href="#api-cf941207b9366acefcee" title="class in org.AngelosAura.app.game.content">GameAssets</a>&nbsp;assets,
+ <a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a>&nbsp;collisions)</span></div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -633,6 +656,15 @@ not permitted.)</div>
 <h3>dropSelectedItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dropSelectedItem</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-b39bb9e471858d94fe35"></a><section class="detail">
+<h3>dropSelectedItem</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dropSelectedItem</span><wbr><span class="parameters">(float&nbsp;width,
+ float&nbsp;height)</span></div>
 </div>
 </section>
 </li>
@@ -1064,6 +1096,30 @@ not permitted.)</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-d987176c37976d33d4c5"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-97d82eb2c7c8bd5b82a2"></a><section class="detail">
+<h3>SPRITE_WIDTH_PIXELS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">SPRITE_WIDTH_PIXELS</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a>Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <a name="api-f7396f06947a9e722c0d"></a><section class="constructor-details">
@@ -1164,8 +1220,295 @@ not permitted.)</div>
 <a name="api-f8faf20c20384e3efd7e"></a><section class="detail">
 <h3>moveTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">moveTo</span><wbr><span class="parameters">(float&nbsp;x,
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">moveTo</span><wbr><span class="parameters">(float&nbsp;x,
  float&nbsp;y)</span></div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-6e9ae497e52c54fec63c"></a>
+
+## org.AngelosAura.app.game.TileCollisions.Hitbox
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.game.TileCollisions.Hitbox</div>
+</div>
+</div>
+<a name="api-ab4006a278aee1703fb9"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">TileCollisions.Hitbox</span>(float&nbsp;left, float&nbsp;bottom, float&nbsp;right, float&nbsp;top)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-1685f82b8845ab178931"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-1356f68d229ed3d8e85c"></a><section class="detail">
+<h3>Hitbox</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Hitbox</span><wbr><span class="parameters">(float&nbsp;left,
+ float&nbsp;bottom,
+ float&nbsp;right,
+ float&nbsp;top)</span></div>
+<div class="block">Creates an instance of a <code>Hitbox</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>left</code> - the value for the <code>left</code> record component</dd>
+<dd><code>bottom</code> - the value for the <code>bottom</code> record component</dd>
+<dd><code>right</code> - the value for the <code>right</code> record component</dd>
+<dd><code>top</code> - the value for the <code>top</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-e7a471043568ead1a201"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-134dbf65ba4a90d978c5"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-e47bcda46f493c1d426f"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-f9514a60d31cb91c803b"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-eb77ceef87d48ef92754"></a><section class="detail">
+<h3>left</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">left</span>()</div>
+<div class="block">Returns the value of the <code>left</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>left</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-d47473e569c3458ca3c9"></a><section class="detail">
+<h3>bottom</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">bottom</span>()</div>
+<div class="block">Returns the value of the <code>bottom</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>bottom</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-e5b2aad0800b4eb910ee"></a><section class="detail">
+<h3>right</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">right</span>()</div>
+<div class="block">Returns the value of the <code>right</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>right</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-b4590bec6121b4d17798"></a><section class="detail">
+<h3>top</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">top</span>()</div>
+<div class="block">Returns the value of the <code>top</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>top</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-a1567b89b17079e512d2"></a>
+
+## org.AngelosAura.app.game.TileCollisions.MobCollisions
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance">org.AngelosAura.app.game.TileCollisions.MobCollisions</div>
+</div>
+<a name="api-3c9d7fa7913efc81719a"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name type-name-label">TileCollisions.MobCollisions</span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-a3adcaac2d17880046ef"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-7707ff84bb8d81f460d5"></a><section class="detail">
+<h3>EMPTY</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-a1567b89b17079e512d2" title="class in org.AngelosAura.app.game">TileCollisions.MobCollisions</a></span>&nbsp;<span class="element-name">EMPTY</span></div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-f45bfaad4174b885dc9e"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-308210c7fda99553cfc3"></a><section class="detail">
+<h3>blocks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">blocks</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y)</span></div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-789d42197de480366677"></a>
+
+## org.AngelosAura.app.game.TileCollisions
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance">org.AngelosAura.app.game.TileCollisions</div>
+</div>
+<a name="api-97b4fe685184d2144daf"></a><section class="class-description">
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">TileCollisions</span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-91cc5cf5e4a4182c8d59"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-e4350fe2f37ba763e779"></a><section class="detail">
+<h3>EMPTY</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></span>&nbsp;<span class="element-name">EMPTY</span></div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-83960f711a7fcedcd380"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-579fd08b1659a5184082"></a><section class="detail">
+<h3>from</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></span>&nbsp;<span class="element-name">from</span><wbr><span class="parameters">(com.badlogic.gdx.maps.tiled.TiledMap&nbsp;map)</span></div>
 </div>
 </section>
 </li>
@@ -1345,7 +1688,7 @@ not permitted.)</div>
 <a name="api-b656b166f870b27514bc"></a><section class="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">GameAssets</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;map, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;playerTexture, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;catTexture, boolean&nbsp;spawnCat, int&nbsp;catSpawnAreaSize, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="#api-80beba60a71cc5865250" title="class in org.AngelosAura.app.game.content">GameAssets.ItemArtwork</a>&gt;&nbsp;items, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;startingItem, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning, <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;playerStats, <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;catStats)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">GameAssets</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;map, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;playerTexture, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;catTexture, boolean&nbsp;spawnCat, int&nbsp;catSpawnAreaSize, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="#api-80beba60a71cc5865250" title="class in org.AngelosAura.app.game.content">GameAssets.ItemArtwork</a>&gt;&nbsp;items, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;startingItem, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning, <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;playerStats, <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;catStats, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;&nbsp;playerHitboxes, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;&nbsp;catHitboxes)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -1372,7 +1715,7 @@ not permitted.)</div>
 </section>
 </li>
 <li>
-<a name="api-5da2d52e7b86eb445581"></a><section class="detail">
+<a name="api-50b17f896b34eac7d8df"></a><section class="detail">
 <h3>GameAssets</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GameAssets</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;map,
@@ -1384,7 +1727,9 @@ not permitted.)</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;startingItem,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning,
  <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;playerStats,
- <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;catStats)</span></div>
+ <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;catStats,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;&nbsp;playerHitboxes,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;&nbsp;catHitboxes)</span></div>
 <div class="block">Creates an instance of a <code>GameAssets</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1398,6 +1743,8 @@ not permitted.)</div>
 <dd><code>tuning</code> - the value for the <code>tuning</code> record component</dd>
 <dd><code>playerStats</code> - the value for the <code>playerStats</code> record component</dd>
 <dd><code>catStats</code> - the value for the <code>catStats</code> record component</dd>
+<dd><code>playerHitboxes</code> - the value for the <code>playerHitboxes</code> record component</dd>
+<dd><code>catHitboxes</code> - the value for the <code>catHitboxes</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -1612,6 +1959,32 @@ not permitted.)</div>
 </div>
 </section>
 </li>
+<li>
+<a name="api-78c1dcf7cdf634e5c7a5"></a><section class="detail">
+<h3>playerHitboxes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;</span>&nbsp;<span class="element-name">playerHitboxes</span>()</div>
+<div class="block">Returns the value of the <code>playerHitboxes</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>playerHitboxes</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1685047885215038299c"></a><section class="detail">
+<h3>catHitboxes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6e9ae497e52c54fec63c" title="class in org.AngelosAura.app.game">TileCollisions.Hitbox</a>&gt;</span>&nbsp;<span class="element-name">catHitboxes</span>()</div>
+<div class="block">Returns the value of the <code>catHitboxes</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>catHitboxes</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -1708,6 +2081,21 @@ not permitted.)</div>
  <a href="#api-085a87ecf3e853ec1606" title="class in org.AngelosAura.app">GameTuning</a>&nbsp;tuning,
  int&nbsp;spawnAreaSize,
  <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;stats)</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-e98ad9e6a791c9d4d8de"></a><section class="detail">
+<h3>spawnNearPlayer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="#api-6c2c1cdeaefa62c44a71" title="class in org.AngelosAura.app.game.mob">Cat</a></span>&nbsp;<span class="element-name">spawnNearPlayer</span><wbr><span class="parameters">(int&nbsp;playerX,
+ int&nbsp;playerY,
+ int&nbsp;columns,
+ int&nbsp;rows,
+ <a href="#api-085a87ecf3e853ec1606" title="class in org.AngelosAura.app">GameTuning</a>&nbsp;tuning,
+ int&nbsp;spawnAreaSize,
+ <a href="#api-bc6875fdf774a10de424" title="class in org.AngelosAura.app.game">Mob.Stats</a>&nbsp;stats,
+ <a href="#api-a1567b89b17079e512d2" title="class in org.AngelosAura.app.game">TileCollisions.MobCollisions</a>&nbsp;collisions)</span></div>
 </div>
 </section>
 </li>
@@ -2015,6 +2403,14 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 <h3>tileSize</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">tileSize</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-179be0a5757aecdeeea8"></a><section class="detail">
+<h3>collisions</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></span>&nbsp;<span class="element-name">collisions</span>()</div>
 </div>
 </section>
 </li>
@@ -2360,6 +2756,22 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 </section>
 </li>
 <li>
+<a name="api-877a6d998319129b12cf"></a><section class="detail">
+<h3>tileSize</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">tileSize</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-b6bfb9373f66f78af245"></a><section class="detail">
+<h3>collisions</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-789d42197de480366677" title="class in org.AngelosAura.app.game">TileCollisions</a></span>&nbsp;<span class="element-name">collisions</span>()</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-41b2d4e1f8b2f463c20e"></a><section class="detail">
 <h3>render</h3>
 <div class="horizontal-scroll">
@@ -2457,11 +2869,11 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-420604e3152331eba72d"></a><section class="detail">
+<a name="api-2499e66f7784ef0a8020"></a><section class="detail">
 <h3>open</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">open</span><wbr><span class="parameters">(com.badlogic.gdx.ApplicationListener&nbsp;listener,
- int&nbsp;renderFps)</span></div>
+ <a href="#api-085a87ecf3e853ec1606" title="class in org.AngelosAura.app">GameTuning</a>&nbsp;tuning)</span></div>
 </div>
 </section>
 </li>
