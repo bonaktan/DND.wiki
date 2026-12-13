@@ -60,6 +60,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.presentation.ui.HealthBar](#api-85ac486a3b03aa16a8f6)
 - [org.AngelosAura.app.presentation.ui.InventoryHud](#api-8ae507acd61049f595cf)
 - [org.AngelosAura.app.presentation.ui.MazePuzzleHud](#api-1d696e11b524932d1898)
+- [org.AngelosAura.app.presentation.ui.MemoizationHud.TumblerClick](#api-54c7908db7bf67cbec0e)
 - [org.AngelosAura.app.presentation.ui.MemoizationHud](#api-c7a8ad2957846c86b233)
 - [org.AngelosAura.app.presentation.ui.MenuHud](#api-83cadd774d946f031d89)
 - [org.AngelosAura.app.presentation.world.MazeSeam](#api-42d809516706f95704e8)
@@ -984,7 +985,7 @@ Space: O(d) for the door puzzles, plus session state.</div>
 <h3>takeTeleport</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-f10a81043e59aa703c51" title="class in org.AngelosAura.app.game">MapTeleport</a></span>&nbsp;<span class="element-name">takeTeleport</span>()</div>
-<div class="block">Consumes a resolved teleport and checks Pacman's exit and time bonus in O(1) time and space.</div>
+<div class="block">Consumes a resolved teleport and awards Pacman's remaining XP and time bonus once in O(1) time and space.</div>
 </div>
 </section>
 </li>
@@ -2301,6 +2302,15 @@ Space: O(n) average and worst case for clues, answers, and progress.</div>
 <a name="api-1e36eb48455bdd7e6882"></a><section class="method-details">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<a name="api-16106082fab3890edcd1"></a><section class="detail">
+<h3>romanNumber</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">romanNumber</span><wbr><span class="parameters">(int&nbsp;number)</span></div>
+<div class="block">Formats a positive door number in O(n) time and space for n Roman numeral characters.</div>
+</div>
+</section>
+</li>
 <li>
 <a name="api-dab38fa822656f4b25af"></a><section class="detail">
 <h3>doors</h3>
@@ -3667,9 +3677,10 @@ Space: O(1) before any patrol legs are cached.</div>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Tracks timed maze objectives and collectable XP on the player's reachable tile grid.
 
-<p>Bit sets index the reachable cells and the cells already collected. Five authored cells double as mandatory checkpoints.
+<p>Bit sets index the reachable cells and the cells already collected. Five authored cells hold mandatory keys.
 
-<p>Time: O(n) grid work at setup for n map tiles, plus collision queries. Collection takes O(s) average and worst case for s crossed cells.<br>
+<p>Time: O(n) grid work at setup for n map tiles, plus collision queries. Collection takes O(s) average and worst case for s cells in the swept
+bounds.<br>
 Space: O(n) average and worst case for the grid.</div>
 </div>
 </section>
@@ -3686,7 +3697,25 @@ Space: O(n) average and worst case for the grid.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasOrb</span><wbr><span class="parameters">(int&nbsp;x,
  int&nbsp;y)</span></div>
-<div class="block">Returns whether a cell has an uncollected orb in O(1) average and worst-case time and space.</div>
+<div class="block">Reports whether an ordinary orb remains at the cell in O(1) time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-cc1b115c1ff318ac8809"></a><section class="detail">
+<h3>hasKey</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasKey</span><wbr><span class="parameters">(<a href="#api-440f9605cc29ee31512a" title="class in org.AngelosAura.app.game">MapTeleport.Tile</a>&nbsp;tile)</span></div>
+<div class="block">Reports whether a required key remains at its authored cell in O(1) time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-26dc7211cb3e26497a9d"></a><section class="detail">
+<h3>remainingXp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">remainingXp</span>()</div>
+<div class="block">Returns the remaining level XP in O(1) time and space for the fixed key count.</div>
 </div>
 </section>
 </li>
@@ -8458,6 +8487,15 @@ Space: O(n) for the snapshot.</div>
 </section>
 </li>
 <li>
+<a name="api-257622e0c52dc2ac6ec0"></a><section class="detail">
+<h3>pacmanKey</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.badlogic.gdx.graphics.Texture</span>&nbsp;<span class="element-name">pacmanKey</span>()</div>
+<div class="block">Returns the Emerald Key sprite in O(1) average lookup time and O(1) space, plus loading on a miss.</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-475ed02fcaa505c47ea7"></a><section class="detail">
 <h3>memoizationScroll</h3>
 <div class="horizontal-scroll">
@@ -9336,17 +9374,29 @@ Space: O(1) for references, plus the HUD's owned sprites and drawing resources.<
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-a68e500e557efef3c50d"></a><section class="detail">
+<a name="api-892686456dffc877e12d"></a><section class="detail">
 <h3>render</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">render</span><wbr><span class="parameters">(<a href="#api-ae9bd7b1435246973e01" title="class in org.AngelosAura.app.game">Inventory</a>&nbsp;inventory,
- <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a>&nbsp;player)</span></div>
+ <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a>&nbsp;player,
+ int&nbsp;xp)</span></div>
 <div class="block">Draws the player's inventory and stats.
 
 <p>Walks the slots by index, highlights the selected one, and draws the stats in the space above the inventory.
 
 <p>Time: O(n + d) average and worst case for n slots and d stat digits, plus item texture loads.<br>
 Space: O(d) for the stat layout and O(1) slot traversal state.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7e10ea4009cd84f5d688"></a><section class="detail">
+<h3>statsBounds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.badlogic.gdx.math.Rectangle</span>&nbsp;<span class="element-name">statsBounds</span><wbr><span class="parameters">(int&nbsp;width,
+ int&nbsp;height,
+ int&nbsp;slots)</span></div>
+<div class="block">Returns the stats panel bounds in O(1) time and space for world label occlusion.</div>
 </div>
 </section>
 </li>
@@ -9488,6 +9538,143 @@ Space: O(1) beyond the shared sprite and drawing resources.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 </div>
 
+<a name="api-54c7908db7bf67cbec0e"></a>
+
+## org.AngelosAura.app.presentation.ui.MemoizationHud.TumblerClick
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.presentation.ui.MemoizationHud.TumblerClick</div>
+</div>
+</div>
+<a name="api-e67b865490982e15c63b"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-c7a8ad2957846c86b233" title="class in org.AngelosAura.app.presentation.ui">MemoizationHud</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">MemoizationHud.TumblerClick</span>(int&nbsp;index, int&nbsp;direction)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Identifies a clicked tumbler and the arrow direction, with zero for a click on the digit.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-919006112707b2f7d347"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-6c3fc6400c61c10af600"></a><section class="detail">
+<h3>TumblerClick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">TumblerClick</span><wbr><span class="parameters">(int&nbsp;index,
+ int&nbsp;direction)</span></div>
+<div class="block">Creates an instance of a <code>TumblerClick</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>index</code> - the value for the <code>index</code> record component</dd>
+<dd><code>direction</code> - the value for the <code>direction</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-6896a4c9667e210a73ac"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-6512258e4d6e51628e8f"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-f14f7560a0de4fa25433"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-4600941f0ea53f774be8"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1ea4daf95ce08500a413"></a><section class="detail">
+<h3>index</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">index</span>()</div>
+<div class="block">Returns the value of the <code>index</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>index</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-d5074c77f88a851249bd"></a><section class="detail">
+<h3>direction</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">direction</span>()</div>
+<div class="block">Returns the value of the <code>direction</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>direction</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
 <a name="api-c7a8ad2957846c86b233"></a>
 
 ## org.AngelosAura.app.presentation.ui.MemoizationHud
@@ -9543,13 +9730,14 @@ Space: O(n) for glyph layout and fixed graphics resources.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-562ca1b65a8958df18cc"></a><section class="detail">
+<a name="api-bff36ed72fc5454151df"></a><section class="detail">
 <h3>renderWorld</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderWorld</span><wbr><span class="parameters">(<a href="#api-88b53cbaf80dd5d20d08" title="class in org.AngelosAura.app.presentation.world">WorldCamera</a>&nbsp;camera,
  <a href="#api-3e435dcebe692d15fc8c" title="class in org.AngelosAura.app.game">MemoizationPuzzle</a>&nbsp;puzzle,
- int&nbsp;nearby)</span></div>
-<div class="block">Shows visible door numbers, their solved status, the nearby interaction, and overall progress.
+ int&nbsp;nearby,
+ com.badlogic.gdx.math.Rectangle&nbsp;statsBounds)</span></div>
+<div class="block">Centers Roman numerals on visible door nameplates and shows progress and nearby interactions.
 
 <p>Time: O(d + n) average and worst case for d doors and n shown characters.<br>
 Space: O(n) average and worst case for the font layout.</div>
@@ -9557,12 +9745,13 @@ Space: O(n) average and worst case for the font layout.</div>
 </section>
 </li>
 <li>
-<a name="api-2315c729ae87e0ee26d8"></a><section class="detail">
+<a name="api-dd182255776e82d32c9a"></a><section class="detail">
 <h3>renderScroll</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderScroll</span><wbr><span class="parameters">(<a href="#api-3e435dcebe692d15fc8c" title="class in org.AngelosAura.app.game">MemoizationPuzzle</a>&nbsp;puzzle,
  int&nbsp;number,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;guess,
+ int[]&nbsp;digits,
+ int&nbsp;selected,
  boolean&nbsp;incorrect)</span></div>
 <div class="block">Presents one clue, any remembered operands, and editable password feedback.
 
@@ -9570,6 +9759,18 @@ Space: O(n) average and worst case for the font layout.</div>
 
 <p>Time: O(n) average and worst case for n displayed characters, plus texture loading on first use.<br>
 Space: O(n) for the text and glyph layout, plus drawing resources.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-38a77a9cce99bcc51d36"></a><section class="detail">
+<h3>tumblerAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="#api-54c7908db7bf67cbec0e" title="class in org.AngelosAura.app.presentation.ui">MemoizationHud.TumblerClick</a></span>&nbsp;<span class="element-name">tumblerAt</span><wbr><span class="parameters">(int&nbsp;pointerX,
+ int&nbsp;pointerY,
+ int&nbsp;width,
+ int&nbsp;height)</span></div>
+<div class="block">Maps the left arrow, digit, and right arrow to decrement, select, and increment in O(1) time and space.</div>
 </div>
 </section>
 </li>
