@@ -5,9 +5,6 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.GameTuning.Setting](#api-7e780d9b855adc059ce6)
 - [org.AngelosAura.app.GameTuning](#api-085a87ecf3e853ec1606)
 - [org.AngelosAura.app.Main](#api-5148be86481998baed78)
-- [org.AngelosAura.app.game.DoveBoss.Impact](#api-7376d57086563ef3b570)
-- [org.AngelosAura.app.game.DoveBoss.Projectile](#api-5f9f226d170f75856d2a)
-- [org.AngelosAura.app.game.DoveBoss](#api-55721b0945d769cfedf1)
 - [org.AngelosAura.app.game.Economy.Offer](#api-85caa4d5d7f152465389)
 - [org.AngelosAura.app.game.Economy](#api-fb9360ba39c3d85300d1)
 - [org.AngelosAura.app.game.GameSession.DamageImpact](#api-622d49e33958151331dc)
@@ -65,6 +62,10 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.game.map.tree.TreeMazeRun](#api-e2115ca8737caa59f496)
 - [org.AngelosAura.app.game.mob.Chicken](#api-7fea9cffbe778b40204f)
 - [org.AngelosAura.app.game.mob.Dove](#api-2cff87d62fb2a497400c)
+- [org.AngelosAura.app.game.mob.DoveBoss.Impact](#api-e1c7c8434f6061753472)
+- [org.AngelosAura.app.game.mob.DoveBoss.Projectile](#api-6d55236864705a44300d)
+- [org.AngelosAura.app.game.mob.DoveBoss.SummonedSkeleton](#api-44304dc929064aab8284)
+- [org.AngelosAura.app.game.mob.DoveBoss](#api-80f68d6da174c4a022ba)
 - [org.AngelosAura.app.game.mob.Player.Animation](#api-c2cb144e3a1971e6cdee)
 - [org.AngelosAura.app.game.mob.Player](#api-3dc3a4d7766f5c396958)
 - [org.AngelosAura.app.game.mob.Skeleton](#api-a2a44b53517574ad335c)
@@ -485,476 +486,6 @@ built-in defaults.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
 <div class="block">Loads the configured startup map and settings, then opens the desktop window.</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-</ul>
-</section>
-<!-- ========= END OF CLASS DATA ========= -->
-</div>
-
-<a name="api-7376d57086563ef3b570"></a>
-
-## org.AngelosAura.app.game.DoveBoss.Impact
-
-<div>
-<!-- ======== START OF CLASS DATA ======== -->
-<div class="header">
-
-</div>
-<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
-<div class="inheritance">org.AngelosAura.app.game.DoveBoss.Impact</div>
-</div>
-</div>
-<a name="api-25e148765bb9355b5095"></a><section class="class-description">
-<dl class="notes">
-<dt>Enclosing class:</dt>
-<dd><code><a href="#api-55721b0945d769cfedf1" title="class in org.AngelosAura.app.game">DoveBoss</a></code></dd>
-</dl>
-<hr>
-<div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DoveBoss.Impact</span>(float&nbsp;x, float&nbsp;y, float&nbsp;age)
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Locates the most recent damaging contact and its animation age in simulation seconds.</div>
-</div>
-</section>
-<section class="details">
-<ul class="details-list">
-<!-- ========= CONSTRUCTOR DETAIL ======== -->
-<li>
-<a name="api-95e6b19682b5023033c6"></a><section class="constructor-details">
-<h2>Constructor Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-1ef2eca98f22c767c691"></a><section class="detail">
-<h3>Impact</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Impact</span><wbr><span class="parameters">(float&nbsp;x,
- float&nbsp;y,
- float&nbsp;age)</span></div>
-<div class="block">Creates an instance of a <code>Impact</code> record class.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>x</code> - the value for the <code>x</code> record component</dd>
-<dd><code>y</code> - the value for the <code>y</code> record component</dd>
-<dd><code>age</code> - the value for the <code>age</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-<!-- ============ METHOD DETAIL ========== -->
-<li>
-<a name="api-b196c25fdc828c8738c5"></a><section class="method-details">
-<h2>Method Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-4a638bca7bc5c2d28828"></a><section class="detail">
-<h3>toString</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
-<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Returns:</dt>
-<dd>a string representation of this object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-519be57e707adb3a1f34"></a><section class="detail">
-<h3>hashCode</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
-<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Returns:</dt>
-<dd>a hash code value for this object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-7662cb5b038ef9080e8f"></a><section class="detail">
-<h3>equals</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Parameters:</dt>
-<dd><code>o</code> - the object with which to compare</dd>
-<dt>Returns:</dt>
-<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-ebbe1255ce2b1e90ae0a"></a><section class="detail">
-<h3>x</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">x</span>()</div>
-<div class="block">Returns the value of the <code>x</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>x</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-88335c77320b3367cb5d"></a><section class="detail">
-<h3>y</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">y</span>()</div>
-<div class="block">Returns the value of the <code>y</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>y</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-fd9d53fc1db1157f597f"></a><section class="detail">
-<h3>age</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">age</span>()</div>
-<div class="block">Returns the value of the <code>age</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>age</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-</ul>
-</section>
-<!-- ========= END OF CLASS DATA ========= -->
-</div>
-
-<a name="api-5f9f226d170f75856d2a"></a>
-
-## org.AngelosAura.app.game.DoveBoss.Projectile
-
-<div>
-<!-- ======== START OF CLASS DATA ======== -->
-<div class="header">
-
-</div>
-<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
-<div class="inheritance">org.AngelosAura.app.game.DoveBoss.Projectile</div>
-</div>
-</div>
-<a name="api-cab39df44bab1b0fa1c1"></a><section class="class-description">
-<dl class="notes">
-<dt>Enclosing class:</dt>
-<dd><code><a href="#api-55721b0945d769cfedf1" title="class in org.AngelosAura.app.game">DoveBoss</a></code></dd>
-</dl>
-<hr>
-<div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DoveBoss.Projectile</span>(float&nbsp;x, float&nbsp;y, float&nbsp;vx, float&nbsp;vy, float&nbsp;remaining, boolean&nbsp;ring)
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Represents one live projectile and its fan or ring artwork in world tile units.</div>
-</div>
-</section>
-<section class="details">
-<ul class="details-list">
-<!-- ========= CONSTRUCTOR DETAIL ======== -->
-<li>
-<a name="api-2f2f79da05704a990380"></a><section class="constructor-details">
-<h2>Constructor Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-e6d60cbf177812c49ac0"></a><section class="detail">
-<h3>Projectile</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Projectile</span><wbr><span class="parameters">(float&nbsp;x,
- float&nbsp;y,
- float&nbsp;vx,
- float&nbsp;vy,
- float&nbsp;remaining,
- boolean&nbsp;ring)</span></div>
-<div class="block">Creates an instance of a <code>Projectile</code> record class.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>x</code> - the value for the <code>x</code> record component</dd>
-<dd><code>y</code> - the value for the <code>y</code> record component</dd>
-<dd><code>vx</code> - the value for the <code>vx</code> record component</dd>
-<dd><code>vy</code> - the value for the <code>vy</code> record component</dd>
-<dd><code>remaining</code> - the value for the <code>remaining</code> record component</dd>
-<dd><code>ring</code> - the value for the <code>ring</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-<!-- ============ METHOD DETAIL ========== -->
-<li>
-<a name="api-0a5a4e6639a569bd70ab"></a><section class="method-details">
-<h2>Method Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-ea22f6eb91d4c523a992"></a><section class="detail">
-<h3>toString</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
-<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Returns:</dt>
-<dd>a string representation of this object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-63efcc129729c2fd13e2"></a><section class="detail">
-<h3>hashCode</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
-<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Returns:</dt>
-<dd>a hash code value for this object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-59a5b538dbbd2f1683b5"></a><section class="detail">
-<h3>equals</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
-<dt>Parameters:</dt>
-<dd><code>o</code> - the object with which to compare</dd>
-<dt>Returns:</dt>
-<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-07f6c8a6d223ed9da9d9"></a><section class="detail">
-<h3>x</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">x</span>()</div>
-<div class="block">Returns the value of the <code>x</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>x</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-6bf3cb3345c37bd2735c"></a><section class="detail">
-<h3>y</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">y</span>()</div>
-<div class="block">Returns the value of the <code>y</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>y</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-32ebdfadba6c6fa4afdb"></a><section class="detail">
-<h3>vx</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">vx</span>()</div>
-<div class="block">Returns the value of the <code>vx</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>vx</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-9d8fead172c5d402a94e"></a><section class="detail">
-<h3>vy</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">vy</span>()</div>
-<div class="block">Returns the value of the <code>vy</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>vy</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-6caa219189dfe85c34c5"></a><section class="detail">
-<h3>remaining</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">remaining</span>()</div>
-<div class="block">Returns the value of the <code>remaining</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>remaining</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-f34a1461d4cd783d1565"></a><section class="detail">
-<h3>ring</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">ring</span>()</div>
-<div class="block">Returns the value of the <code>ring</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>ring</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-</ul>
-</section>
-<!-- ========= END OF CLASS DATA ========= -->
-</div>
-
-<a name="api-55721b0945d769cfedf1"></a>
-
-## org.AngelosAura.app.game.DoveBoss
-
-<div>
-<!-- ======== START OF CLASS DATA ======== -->
-<div class="header">
-
-</div>
-<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance"><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">org.AngelosAura.app.game.Mob</a>
-<div class="inheritance">org.AngelosAura.app.game.DoveBoss</div>
-</div>
-</div>
-<a name="api-a08040d1567a867c16f0"></a><section class="class-description">
-<hr>
-<div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">DoveBoss</span>
-<span class="extends-implements">extends <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></span></div>
-<div class="block">Runs Dove's ranged attacks, close-range strikes, and skeleton waves.
-
-<p>Time: O(p) average and worst case per step for p active projectiles, plus terrain sweeps.<br>
-Space: O(p) average and worst case for the active projectile list.</div>
-</div>
-</section>
-<section class="details">
-<ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<a name="api-4f1129fcd07aec46c207"></a><section class="field-details">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-f2d7c8bc9b4d807f086f"></a><section class="detail">
-<h3>WAVE_RESPAWN_SECONDS</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">WAVE_RESPAWN_SECONDS</span></div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a>Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-<!-- ============ METHOD DETAIL ========== -->
-<li>
-<a name="api-b720127715801642bfba"></a><section class="method-details">
-<h2>Method Details</h2>
-<ul class="member-list">
-<li>
-<a name="api-26ddb719dc478d203bbf"></a><section class="detail">
-<h3>projectiles</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-5f9f226d170f75856d2a" title="class in org.AngelosAura.app.game">DoveBoss.Projectile</a>&gt;</span>&nbsp;<span class="element-name">projectiles</span>()</div>
-<div class="block">Returns the live projectile view in O(1) average and worst-case time and space.</div>
-</div>
-</section>
-</li>
-<li>
-<a name="api-f94c3ae562c330c4c9b7"></a><section class="detail">
-<h3>impact</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-7376d57086563ef3b570" title="class in org.AngelosAura.app.game">DoveBoss.Impact</a></span>&nbsp;<span class="element-name">impact</span>()</div>
-<div class="block">Returns the current impact for rendering in O(1) average and worst-case time and space.</div>
-</div>
-</section>
-</li>
-<li>
-<a name="api-f7ebfa6d6b74d4204bf3"></a><section class="detail">
-<h3>textureId</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">textureId</span>()</div>
-<div class="block">Selects Dove's boss artwork in O(1) average and worst-case time and space.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="#api-69237e72dbbcc78e15fc">textureId</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-a5031f33c39508e36464"></a><section class="detail">
-<h3>damageAfterDefense</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">damageAfterDefense</span><wbr><span class="parameters">(int&nbsp;damage)</span></div>
-<div class="block">Reduces incoming damage by 40%, rounding fractional damage up, in O(1) average and worst-case time and space.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="#api-969d7d4f89bc3c6f70dd">damageAfterDefense</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<a name="api-5867dbe8e4895317d01a"></a><section class="detail">
-<h3>onSimulationStep</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onSimulationStep</span><wbr><span class="parameters">(float&nbsp;seconds)</span></div>
-<div class="block">Keeps Dove stationary while the session resolves combat in O(1) average and worst-case time and space.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="#api-89e6b11c01d6bd3c31e3">onSimulationStep</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
-</dl>
 </div>
 </section>
 </li>
@@ -2064,7 +1595,7 @@ Space: O(d) for the door puzzles and O(k + n) per rover during patrol planning, 
 <a name="api-5a0d1daa0bd69a3936fe"></a><section class="detail">
 <h3>boss</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-55721b0945d769cfedf1" title="class in org.AngelosAura.app.game">DoveBoss</a></span>&nbsp;<span class="element-name">boss</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-80f68d6da174c4a022ba" title="class in org.AngelosAura.app.game.mob">DoveBoss</a></span>&nbsp;<span class="element-name">boss</span>()</div>
 <div class="block">Returns the boss encounter, including a defeated boss, in O(1) average and worst-case time and space.</div>
 </div>
 </section>
@@ -3414,7 +2945,7 @@ Space: O(1) extra steering state.</div>
 <a name="api-8dcbbf74c031023901c9"></a><section class="class-description">
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="#api-7fea9cffbe778b40204f" title="class in org.AngelosAura.app.game.mob">Chicken</a>, <a href="#api-2cff87d62fb2a497400c" title="class in org.AngelosAura.app.game.mob">Dove</a>, <a href="#api-55721b0945d769cfedf1" title="class in org.AngelosAura.app.game">DoveBoss</a>, <a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>, <a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></code></dd>
+<dd><code><a href="#api-7fea9cffbe778b40204f" title="class in org.AngelosAura.app.game.mob">Chicken</a>, <a href="#api-2cff87d62fb2a497400c" title="class in org.AngelosAura.app.game.mob">Dove</a>, <a href="#api-80f68d6da174c4a022ba" title="class in org.AngelosAura.app.game.mob">DoveBoss</a>, <a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>, <a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -9559,7 +9090,7 @@ Space: O(1) beyond collision scratch.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-3d38ca5b844cd397ddd4" title="enum class in org.AngelosAura.app.game">GroundItem.Pickup</a></span>&nbsp;<span class="element-name">pickupAt</span><wbr><span class="parameters">(int&nbsp;x,
  int&nbsp;y)</span></div>
-<div class="block">Reads the ground item in a cell without allocating a stack for every reachable tile.</div>
+<div class="block">Reads the ground item at a coordinate in O(1) average and worst-case time and space.</div>
 </div>
 </section>
 </li>
@@ -9603,16 +9134,13 @@ Space: O(n) average and worst case.</div>
  float&nbsp;startX,
  float&nbsp;startY,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a>&gt;&nbsp;hostiles)</span></div>
-<div class="block">Finds a safe route to an outstanding key or the unlocked exit and favors keys within short walking distance.
+<div class="block">Routes to a remaining key or the unlocked exit using the current pickups and enemy positions.
 
-<p>Bellman–Ford relaxes traversable cardinal edges from the seeded origins around the player. Return components are compared in order: melee
-exposure, nearby exposure, XP, and distance. A fresh orb earns -1 XP. Every cardinal step subtracts from distance, so every cycle strictly
-lowers the return and an optimal route uses at most one visit per tile. A second search for nearby keys compares distance before XP while
-preserving the best attainable safety. Both searches reuse edge scores and store returns and predecessors in flat arrays.
+<p>The guide reuses the legal grid moves for the current footprint and scores them anew for each request.
 
-<p>Time: O(n + m + e(m + p)) per refresh for n map tiles, e edges, m living hostiles, and p passes, plus collision queries. The average upper
-bound and worst case are O(n² + n m), since e is at most 4n and each search uses at most n - 1 passes.<br>
-Space: O(n) average and worst case for the edges, search state, and returned route.</div>
+<p>Time: O(n + m + e(m + p)) average and worst case for n map tiles, m enemies, e legal moves, and p relaxation passes, plus collision queries.
+<br>
+Space: O(n) average and worst case for the grid and path search.</div>
 </div>
 </section>
 </li>
@@ -11451,6 +10979,658 @@ Space: O(1) average and worst-case steering state, plus the route and collision 
 <!-- ========= END OF CLASS DATA ========= -->
 </div>
 
+<a name="api-e1c7c8434f6061753472"></a>
+
+## org.AngelosAura.app.game.mob.DoveBoss.Impact
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.game.mob.DoveBoss.Impact</div>
+</div>
+</div>
+<a name="api-6e27ae5eb89766a0aab8"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-80f68d6da174c4a022ba" title="class in org.AngelosAura.app.game.mob">DoveBoss</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DoveBoss.Impact</span>(float&nbsp;x, float&nbsp;y, float&nbsp;age)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Locates the most recent damaging contact and its animation age in simulation seconds.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-6b8e9767803ca0b138e0"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-0e89741abbce2846ee15"></a><section class="detail">
+<h3>Impact</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Impact</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y,
+ float&nbsp;age)</span></div>
+<div class="block">Creates an instance of a <code>Impact</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the value for the <code>x</code> record component</dd>
+<dd><code>y</code> - the value for the <code>y</code> record component</dd>
+<dd><code>age</code> - the value for the <code>age</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-ab963f6de3584b085099"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-6e7db3474cc1ba41fbb0"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-db7cfbb0ff72bd207d3b"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-98993dcb65e123d9aad8"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-bc832b1f88a8db068d20"></a><section class="detail">
+<h3>x</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">x</span>()</div>
+<div class="block">Returns the value of the <code>x</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>x</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7cd654ad06e3691b30b3"></a><section class="detail">
+<h3>y</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">y</span>()</div>
+<div class="block">Returns the value of the <code>y</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>y</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-bb513ca1c478f582d78b"></a><section class="detail">
+<h3>age</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">age</span>()</div>
+<div class="block">Returns the value of the <code>age</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>age</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-6d55236864705a44300d"></a>
+
+## org.AngelosAura.app.game.mob.DoveBoss.Projectile
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.game.mob.DoveBoss.Projectile</div>
+</div>
+</div>
+<a name="api-549d5f7480242ba11280"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-80f68d6da174c4a022ba" title="class in org.AngelosAura.app.game.mob">DoveBoss</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DoveBoss.Projectile</span>(float&nbsp;x, float&nbsp;y, float&nbsp;vx, float&nbsp;vy, float&nbsp;remaining, boolean&nbsp;ring)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Represents one live projectile and its fan or ring artwork in world tile units.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-d3fddea037a8b23d740e"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-e1583b1394725a064510"></a><section class="detail">
+<h3>Projectile</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Projectile</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y,
+ float&nbsp;vx,
+ float&nbsp;vy,
+ float&nbsp;remaining,
+ boolean&nbsp;ring)</span></div>
+<div class="block">Creates an instance of a <code>Projectile</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the value for the <code>x</code> record component</dd>
+<dd><code>y</code> - the value for the <code>y</code> record component</dd>
+<dd><code>vx</code> - the value for the <code>vx</code> record component</dd>
+<dd><code>vy</code> - the value for the <code>vy</code> record component</dd>
+<dd><code>remaining</code> - the value for the <code>remaining</code> record component</dd>
+<dd><code>ring</code> - the value for the <code>ring</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-606f17fb3ca99b46a7e1"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-0263a80db7790fbf7b64"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-ed2ad23d0c5f466705f6"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-cc6b48d2951931244e2b"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-4930880637a6a1ba5f3a"></a><section class="detail">
+<h3>x</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">x</span>()</div>
+<div class="block">Returns the value of the <code>x</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>x</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-a03b1cf6c7f6cd37b593"></a><section class="detail">
+<h3>y</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">y</span>()</div>
+<div class="block">Returns the value of the <code>y</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>y</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-8025be08689bf8f978ac"></a><section class="detail">
+<h3>vx</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">vx</span>()</div>
+<div class="block">Returns the value of the <code>vx</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>vx</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-9ba465570d0cbeae98eb"></a><section class="detail">
+<h3>vy</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">vy</span>()</div>
+<div class="block">Returns the value of the <code>vy</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>vy</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7feb93495ddb063ff2c8"></a><section class="detail">
+<h3>remaining</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">remaining</span>()</div>
+<div class="block">Returns the value of the <code>remaining</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>remaining</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-8543da58f8ad4a3464f0"></a><section class="detail">
+<h3>ring</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">ring</span>()</div>
+<div class="block">Returns the value of the <code>ring</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>ring</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-44304dc929064aab8284"></a>
+
+## org.AngelosAura.app.game.mob.DoveBoss.SummonedSkeleton
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">org.AngelosAura.app.game.Mob</a>
+<div class="inheritance"><a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">org.AngelosAura.app.game.mob.Skeleton</a>
+<div class="inheritance">org.AngelosAura.app.game.mob.DoveBoss.SummonedSkeleton</div>
+</div>
+</div>
+</div>
+<a name="api-af81a93e4bbdca524f04"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-80f68d6da174c4a022ba" title="class in org.AngelosAura.app.game.mob">DoveBoss</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name type-name-label">DoveBoss.SummonedSkeleton</span>
+<span class="extends-implements">extends <a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></span></div>
+<div class="block">Pursues the player throughout the boss arena using the ordinary skeleton route planner.
+
+<p>Time: O(1) average for direct pursuit and O(n log n) worst case to plan a route on n tiles, plus collision queries.<br>
+Space: O(n) average upper bound and worst case for a route search on n tiles.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-68bb61b031783bc9bb7b"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-482d07e7380ba5f07d8e"></a><section class="detail">
+<h3>SummonedSkeleton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SummonedSkeleton</span><wbr><span class="parameters">(<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&nbsp;home)</span></div>
+<div class="block">Spawns a skeleton at its authored home in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-b650a814e5af67f61724"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-54c5add5a5231a967032"></a><section class="detail">
+<h3>engage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">engage</span><wbr><span class="parameters">(<a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>&nbsp;player,
+ float&nbsp;seconds,
+ float&nbsp;dx,
+ float&nbsp;dy,
+ <a href="#api-1196ebf0ca3ea1c74714" title="class in org.AngelosAura.app.game.map">TileCollisions</a>&nbsp;terrain)</span></div>
+<div class="block">Pursues any player in the arena, using the skeleton's collision-aware movement.
+
+<p>Time: O(1) average for direct pursuit and O(n log n) worst case for a new route on n tiles, plus collision queries.<br>
+Space: O(n) worst case for pathfinding scratch and the route.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="#api-de9ed1122c67eb946d95">engage</a></code>&nbsp;in class&nbsp;<code><a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-80f68d6da174c4a022ba"></a>
+
+## org.AngelosAura.app.game.mob.DoveBoss
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">org.AngelosAura.app.game.Mob</a>
+<div class="inheritance">org.AngelosAura.app.game.mob.DoveBoss</div>
+</div>
+</div>
+<a name="api-ab39ac17bdcac04162ab"></a><section class="class-description">
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">DoveBoss</span>
+<span class="extends-implements">extends <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></span></div>
+<div class="block">Runs Dove's ranged attacks, close-range strikes, and skeleton waves.
+
+<p>Time: O(p) average and worst case per step for p active projectiles, plus terrain sweeps.<br>
+Space: O(p) average and worst case for the active projectile list.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-361f30521a746509077a"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-4ca67b9cd99e8fceec26"></a><section class="detail">
+<h3>WAVE_RESPAWN_SECONDS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">WAVE_RESPAWN_SECONDS</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a>Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-54e8228f77af5661e1a2"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-9851cbb21972d9c80908"></a><section class="detail">
+<h3>DoveBoss</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DoveBoss</span><wbr><span class="parameters">(<a href="#api-5ab5a995623b30c3f1cd" title="class in org.AngelosAura.app.game.content">GameAssets.BossSpawn</a>&nbsp;spawn)</span></div>
+<div class="block">Places Dove with full health and retains the authored summon sequence in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-30ac7a61caa28b276dea"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-c168180676fd084e3fdd"></a><section class="detail">
+<h3>projectiles</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-6d55236864705a44300d" title="class in org.AngelosAura.app.game.mob">DoveBoss.Projectile</a>&gt;</span>&nbsp;<span class="element-name">projectiles</span>()</div>
+<div class="block">Returns the live projectile view in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1ed1218ba42b549c5b38"></a><section class="detail">
+<h3>impact</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-e1c7c8434f6061753472" title="class in org.AngelosAura.app.game.mob">DoveBoss.Impact</a></span>&nbsp;<span class="element-name">impact</span>()</div>
+<div class="block">Returns the current impact for rendering in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-b580f6c717170e851332"></a><section class="detail">
+<h3>waveSpawns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&gt;</span>&nbsp;<span class="element-name">waveSpawns</span>()</div>
+<div class="block">Returns the immutable skeleton wave positions in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7cec466ea5e631feb2ff"></a><section class="detail">
+<h3>advanceWave</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">advanceWave</span><wbr><span class="parameters">(float&nbsp;elapsed,
+ boolean&nbsp;waveWasCleared)</span></div>
+<div class="block">Advances the opening and wave respawn countdowns and signals when to spawn a group.
+
+<p>The opening wave fires on crossing its threshold. Later waves wait until every skeleton from the prior wave was dead for the entire step.
+<br>
+Time: O(1) average and worst case.<br>
+Space: O(1) average and worst case.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-a73fcedb7fbcc78d276b"></a><section class="detail">
+<h3>textureId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">textureId</span>()</div>
+<div class="block">Selects Dove's boss artwork in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="#api-69237e72dbbcc78e15fc">textureId</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-ff57977102f72b28148f"></a><section class="detail">
+<h3>damageAfterDefense</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">damageAfterDefense</span><wbr><span class="parameters">(int&nbsp;damage)</span></div>
+<div class="block">Reduces incoming damage by 40%, rounding fractional damage up, in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="#api-969d7d4f89bc3c6f70dd">damageAfterDefense</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-61883f964fbc5780978a"></a><section class="detail">
+<h3>onSimulationStep</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onSimulationStep</span><wbr><span class="parameters">(float&nbsp;seconds)</span></div>
+<div class="block">Keeps Dove stationary while the session resolves combat in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="#api-89e6b11c01d6bd3c31e3">onSimulationStep</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-e0b38e45c51611bfc621"></a><section class="detail">
+<h3>advanceAttacks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">advanceAttacks</span><wbr><span class="parameters">(float&nbsp;elapsed,
+ <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a>&nbsp;player,
+ float&nbsp;startX,
+ float&nbsp;startY,
+ <a href="#api-1196ebf0ca3ea1c74714" title="class in org.AngelosAura.app.game.map">TileCollisions</a>&nbsp;terrain)</span></div>
+<div class="block">Resolves existing shots, then chooses a melee strike or emits a fan or ring of projectiles.
+
+<p>Compacts surviving shots in place and gives the player a short grace period between projectile hits.<br>
+Time: O(p) average and worst case for p in-flight shots, plus terrain queries.<br>
+Space: O(p) for active shots and O(1) auxiliary space per step.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-9569136cbea4e48c7747"></a><section class="detail">
+<h3>snapshot</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-dccf75e61241d2cd5a0e" title="class in org.AngelosAura.app.game">SaveGame.BossState</a></span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-9cbc8633d55bfec51413" title="class in org.AngelosAura.app.game">SaveGame.SummonState</a>&gt;&nbsp;summons)</span></div>
+<div class="block">Captures Dove's health and timers together with the session's ordered summons.
+
+<p>The save copies the living summon states and omits transient attacks.
+
+<p>Time: O(n) average and worst case for n living summons.<br>
+Space: O(n) average and worst case for the immutable snapshot.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-026771e528bb4f441698"></a><section class="detail">
+<h3>restore</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">restore</span><wbr><span class="parameters">(<a href="#api-dccf75e61241d2cd5a0e" title="class in org.AngelosAura.app.game">SaveGame.BossState</a>&nbsp;state)</span></div>
+<div class="block">Restores durable encounter state in O(p) average and worst-case time to clear p transient shots and O(1) auxiliary space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-9a04db856f308c87822b"></a><section class="detail">
+<h3>resetFight</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resetFight</span>()</div>
+<div class="block">Clears the fight after player defeat in O(p) average and worst-case time for p shots and O(1) auxiliary space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-92cfb4c9640b657d3646"></a><section class="detail">
+<h3>resetAttacks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resetAttacks</span>()</div>
+<div class="block">Clears transient attacks in O(p) average and worst-case time for p shots and O(1) auxiliary space.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
 <a name="api-c2cb144e3a1971e6cdee"></a>
 
 ## org.AngelosAura.app.game.mob.Player.Animation
@@ -11924,6 +12104,10 @@ Space: O(1) average and worst case beyond movement scratch.</div>
 </div>
 </div>
 <a name="api-0079e69535c11bbd6aff"></a><section class="class-description">
+<dl class="notes">
+<dt>Direct Known Subclasses:</dt>
+<dd><code><a href="#api-44304dc929064aab8284" title="class in org.AngelosAura.app.game.mob">DoveBoss.SummonedSkeleton</a></code></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Skeleton</span>
