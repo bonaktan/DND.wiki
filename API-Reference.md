@@ -7,6 +7,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.Main](#api-5148be86481998baed78)
 - [org.AngelosAura.app.game.Economy.Offer](#api-85caa4d5d7f152465389)
 - [org.AngelosAura.app.game.Economy](#api-fb9360ba39c3d85300d1)
+- [org.AngelosAura.app.game.GameSession.DamageImpact](#api-622d49e33958151331dc)
 - [org.AngelosAura.app.game.GameSession.DroppedItem](#api-3f90e2e58c10d19819de)
 - [org.AngelosAura.app.game.GameSession.SwordSwing](#api-a4e52cf54d65673a99d3)
 - [org.AngelosAura.app.game.GameSession](#api-cb28fc8081939cd14ab6)
@@ -27,6 +28,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.game.SaveGame.PlayerState](#api-f1c31eaf1a1436a67142)
 - [org.AngelosAura.app.game.SaveGame.Stack](#api-b00711620a47b4ef1529)
 - [org.AngelosAura.app.game.SaveGame](#api-e13d35288a92c1adaf17)
+- [org.AngelosAura.app.game.content.GameAssets.DoveSpawn](#api-1c5cffa13c3886e3f1d5)
 - [org.AngelosAura.app.game.content.GameAssets.ItemArtwork](#api-80beba60a71cc5865250)
 - [org.AngelosAura.app.game.content.GameAssets.MapDefinition](#api-b61e7063f743504511da)
 - [org.AngelosAura.app.game.content.GameAssets.PlayerSpawn](#api-06fb0542be9f28fe60de)
@@ -41,6 +43,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.game.map.TileCollisions.Movement](#api-f6c81f459e939db737c2)
 - [org.AngelosAura.app.game.map.TileCollisions.Position](#api-385e54fc54bbfb0ddafc)
 - [org.AngelosAura.app.game.map.TileCollisions](#api-1196ebf0ca3ea1c74714)
+- [org.AngelosAura.app.game.map.memoization.Calculator](#api-c57f7a38d6302549d1a9)
 - [org.AngelosAura.app.game.map.memoization.MemoizationPuzzle.Door](#api-ac8fe33dd631a184eba1)
 - [org.AngelosAura.app.game.map.memoization.MemoizationPuzzle.Progress](#api-691af7037d5e0373c79d)
 - [org.AngelosAura.app.game.map.memoization.MemoizationPuzzle](#api-4a3cd109e8718f2fab8c)
@@ -55,6 +58,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.game.map.tree.TreeMazeRun.Room](#api-da2a687cc3993949cd53)
 - [org.AngelosAura.app.game.map.tree.TreeMazeRun](#api-e2115ca8737caa59f496)
 - [org.AngelosAura.app.game.mob.Cat](#api-6c2c1cdeaefa62c44a71)
+- [org.AngelosAura.app.game.mob.Dove](#api-2cff87d62fb2a497400c)
 - [org.AngelosAura.app.game.mob.Player.Animation](#api-c2cb144e3a1971e6cdee)
 - [org.AngelosAura.app.game.mob.Player](#api-3dc3a4d7766f5c396958)
 - [org.AngelosAura.app.game.mob.Skeleton](#api-a2a44b53517574ad335c)
@@ -72,6 +76,7 @@ Generated from the project's Java API.
 - [org.AngelosAura.app.presentation.ui.UpgradeHud](#api-bee5c133ba458d634c58)
 - [org.AngelosAura.app.presentation.world.MazeSeam](#api-42d809516706f95704e8)
 - [org.AngelosAura.app.presentation.world.WorldCamera](#api-88b53cbaf80dd5d20d08)
+- [org.AngelosAura.app.presentation.world.WorldEffects](#api-73709131db25580e9155)
 - [org.AngelosAura.app.presentation.world.WorldRenderer.AdjoiningRoom](#api-da81238e4897f4c67974)
 - [org.AngelosAura.app.presentation.world.WorldRenderer](#api-f149d1bbe2449e20d127)
 - [org.AngelosAura.app.runtime.DesktopWindow](#api-12c4db300de3529aeec7)
@@ -473,7 +478,7 @@ built-in defaults.</div>
 <h3>main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
-<div class="block">Validates the optional map selection, loads its content and settings, and opens the desktop window.</div>
+<div class="block">Loads the configured startup map and settings, then opens the desktop window.</div>
 </div>
 </section>
 </li>
@@ -512,7 +517,7 @@ built-in defaults.</div>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">Economy.Offer</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&gt;</span></div>
-<div class="block">Defines each shop offer and its price in XP.</div>
+<div class="block">Defines each shop offer, its price in XP, and any inventory item it grants.</div>
 </div>
 </section>
 <section class="details">
@@ -554,6 +559,38 @@ built-in defaults.</div>
 </div>
 </section>
 </li>
+<li>
+<a name="api-88cb2b02a6c50a640651"></a><section class="detail">
+<h3>CALCULATOR</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">CALCULATOR</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-250683a31f41e145da44"></a><section class="detail">
+<h3>STRENGTH_POTION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">STRENGTH_POTION</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-4e6102cdb424205b6069"></a><section class="detail">
+<h3>SPEED_POTION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">SPEED_POTION</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-da163117c721ab1b8389"></a><section class="detail">
+<h3>HEALTH_POTION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">HEALTH_POTION</span></div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -562,6 +599,14 @@ built-in defaults.</div>
 <a name="api-b9ffbca709ab38063059"></a><section class="field-details">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<a name="api-741f58b8ddee1336e46a"></a><section class="detail">
+<h3>POTIONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&gt;</span>&nbsp;<span class="element-name">POTIONS</span></div>
+</div>
+</section>
+</li>
 <li>
 <a name="api-ed5432852e38d30899b1"></a><section class="detail">
 <h3>label</h3>
@@ -583,6 +628,14 @@ built-in defaults.</div>
 <h3>description</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">description</span></div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-071e0d87a03ff1a99453"></a><section class="detail">
+<h3>itemId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">itemId</span></div>
 </div>
 </section>
 </li>
@@ -629,6 +682,15 @@ not permitted.)</div>
 </div>
 </section>
 </li>
+<li>
+<a name="api-2415b6e6493e848f9448"></a><section class="detail">
+<h3>isPotion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isPotion</span>()</div>
+<div class="block">Reports whether the offer is a consumable potion in constant time and space.</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -654,11 +716,11 @@ not permitted.)</div>
 <a name="api-7fd66714f43c827f003f"></a><section class="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">Economy</span>(int&nbsp;strength, int&nbsp;speed, boolean&nbsp;routeGuide, boolean&nbsp;notebook)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">Economy</span>(int&nbsp;strength, int&nbsp;speed, boolean&nbsp;routeGuide, boolean&nbsp;notebook, boolean&nbsp;calculator, int&nbsp;potionXp)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Records the permanent upgrades bought with XP during a run.
+<div class="block">Records what the player has bought with XP during a run.
 
-<p>Derives spending from the two upgrade counts and two tool unlocks. Time: O(1) average and worst case.<br>
+<p>Derives spending from upgrade counts, tool purchases, and the XP spent on consumables. Time: O(1) average and worst case.<br>
 Space: O(1) average and worst case.</div>
 </div>
 </section>
@@ -686,14 +748,29 @@ Space: O(1) average and worst case.</div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-5a4a556f183f65300d0e"></a><section class="detail">
+<a name="api-1b3c7336339cd6df8d16"></a><section class="detail">
 <h3>Economy</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Economy</span><wbr><span class="parameters">(int&nbsp;strength,
  int&nbsp;speed,
  boolean&nbsp;routeGuide,
- boolean&nbsp;notebook)</span></div>
-<div class="block">Rejects negative upgrade counts when constructing or loading progression.</div>
+ boolean&nbsp;notebook,
+ boolean&nbsp;calculator)</span></div>
+<div class="block">Creates a record of upgrades bought before any potions in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-2544be9965a1d22d296c"></a><section class="detail">
+<h3>Economy</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Economy</span><wbr><span class="parameters">(int&nbsp;strength,
+ int&nbsp;speed,
+ boolean&nbsp;routeGuide,
+ boolean&nbsp;notebook,
+ boolean&nbsp;calculator,
+ int&nbsp;potionXp)</span></div>
+<div class="block">Rejects negative purchase counts or spending in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -710,7 +787,10 @@ Space: O(1) average and worst case.</div>
 <h3>spentXp</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">spentXp</span>()</div>
-<div class="block">Derives how much XP has been spent on the recorded purchases.</div>
+<div class="block">Derives how much XP has been spent on the recorded purchases.
+
+<p>Time: O(1) average and worst case for the fixed set of offers.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -719,7 +799,10 @@ Space: O(1) average and worst case.</div>
 <h3>owns</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">owns</span><wbr><span class="parameters">(<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&nbsp;offer)</span></div>
-<div class="block">Reports whether a one-time tool offer has already been purchased.</div>
+<div class="block">Reports whether a one-time tool offer has already been purchased.
+
+<p>Time: O(1) average and worst case.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -739,7 +822,10 @@ Space: O(1) average and worst case.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a></span>&nbsp;<span class="element-name">buy</span><wbr><span class="parameters">(<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&nbsp;offer,
  int&nbsp;earnedXp)</span></div>
-<div class="block">Records an affordable purchase or returns the current upgrades if it is unavailable.</div>
+<div class="block">Records an affordable purchase or returns the current upgrades if it is unavailable.
+
+<p>Time: O(1) average and worst case.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -838,6 +924,184 @@ Space: O(1) average and worst case.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>notebook</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1777f9d81b3fc0b84bf8"></a><section class="detail">
+<h3>calculator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">calculator</span>()</div>
+<div class="block">Returns the value of the <code>calculator</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>calculator</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-02b780745f681f3d3c56"></a><section class="detail">
+<h3>potionXp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">potionXp</span>()</div>
+<div class="block">Returns the value of the <code>potionXp</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>potionXp</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-622d49e33958151331dc"></a>
+
+## org.AngelosAura.app.game.GameSession.DamageImpact
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.game.GameSession.DamageImpact</div>
+</div>
+</div>
+<a name="api-0878204c20bf4ee9a784"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-cb28fc8081939cd14ab6" title="class in org.AngelosAura.app.game">GameSession</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">GameSession.DamageImpact</span>(float&nbsp;x, float&nbsp;y, double&nbsp;time)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Holds a mob's position and the simulation time at which it took damage.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-37bd133a04f806f7717e"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-f04b403d9160dd69b7b9"></a><section class="detail">
+<h3>DamageImpact</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DamageImpact</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y,
+ double&nbsp;time)</span></div>
+<div class="block">Creates an instance of a <code>DamageImpact</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the value for the <code>x</code> record component</dd>
+<dd><code>y</code> - the value for the <code>y</code> record component</dd>
+<dd><code>time</code> - the value for the <code>time</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-e6c9460c374f8a85fe3f"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-96a4f4d959a4012a2ad1"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-d674f6dde7a80a362dd8"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-eb23df3f1b84893f6ce1"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-426a1605e5ef6579e826"></a><section class="detail">
+<h3>x</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">x</span>()</div>
+<div class="block">Returns the value of the <code>x</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>x</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-2b2206c90518f43118b6"></a><section class="detail">
+<h3>y</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">y</span>()</div>
+<div class="block">Returns the value of the <code>y</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>y</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-517bd6a2ab663be0c808"></a><section class="detail">
+<h3>time</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">time</span>()</div>
+<div class="block">Returns the value of the <code>time</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>time</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -1194,6 +1458,30 @@ simulation divide the mob array into contiguous ranges.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-982a8e0ea835ab1e367e"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-a59c84f18124d248c656"></a><section class="detail">
+<h3>DAMAGE_EFFECT_SECONDS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">DAMAGE_EFFECT_SECONDS</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a>Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <a name="api-4483961f66c9e373bdc4"></a><section class="constructor-details">
@@ -1301,7 +1589,7 @@ Space: O(d) for the door puzzles and O(k + n) per rover during patrol planning, 
 <h3>pacmanGuideRoute</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&gt;</span>&nbsp;<span class="element-name">pacmanGuideRoute</span>()</div>
-<div class="block">Computes the Pacman guide using the player's current footprint and living enemies after simulation.
+<div class="block">Computes the Pacman guide for the held Route Guide using the player's footprint and living enemies after simulation.
 
 <p>Collects active enemy references from the encounter list so defeated enemies do not affect the guide until they respawn. Time: O(n² + n m +
 h) average upper bound and worst case for n tiles, m living enemies, and h encounters, plus collision queries.<br>
@@ -1328,6 +1616,17 @@ Space: O(n + m) average upper bound and worst case.</div>
 </section>
 </li>
 <li>
+<a name="api-e6e80c610872a240df8f"></a><section class="detail">
+<h3>nearbyDove</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-2cff87d62fb2a497400c" title="class in org.AngelosAura.app.game.mob">Dove</a></span>&nbsp;<span class="element-name">nearbyDove</span>()</div>
+<div class="block">Returns Dove within two tiles if terrain leaves a clear path to the player.
+
+<p>Time and space: O(1) average and worst case, plus the terrain query.</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-23e44babb22910012479"></a><section class="detail">
 <h3>enterTreeRoom</h3>
 <div class="horizontal-scroll">
@@ -1346,11 +1645,20 @@ Space: O(n + m) average upper bound and worst case.</div>
 </section>
 </li>
 <li>
+<a name="api-cd2e97375cb4fc80ae28"></a><section class="detail">
+<h3>warpedAtEdge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">warpedAtEdge</span>()</div>
+<div class="block">Reports whether the last simulation update performed a Pacman edge warp in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-06552e32f01c1f16b1d3"></a><section class="detail">
 <h3>player</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></span>&nbsp;<span class="element-name">player</span>()</div>
-<div class="block">Returns the controlled mob for rendering and status display.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a></span>&nbsp;<span class="element-name">player</span>()</div>
+<div class="block">Returns the controlled player for rendering and status display in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -1368,7 +1676,10 @@ Space: O(n + m) average upper bound and worst case.</div>
 <h3>arriveAt</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">arriveAt</span><wbr><span class="parameters">(<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&nbsp;tile)</span></div>
-<div class="block">Uses the teleport arrival tile as the player's entry position.</div>
+<div class="block">Uses the teleport arrival tile as the player's entry position and clears prior combat effects.
+
+<p>Time: O(h) average and worst-case upper bound for clearing a peak of h recorded impacts, plus placement.<br>
+Space: O(1) average and worst case beyond placement scratch.</div>
 </div>
 </section>
 </li>
@@ -1377,7 +1688,10 @@ Space: O(n + m) average upper bound and worst case.</div>
 <h3>carryPlayerStateFrom</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">carryPlayerStateFrom</span><wbr><span class="parameters">(<a href="#api-cb28fc8081939cd14ab6" title="class in org.AngelosAura.app.game">GameSession</a>&nbsp;previous)</span></div>
-<div class="block">Copies the player's facing, health, lifetime XP, and upgrades into the new map.</div>
+<div class="block">Copies the player's facing, health, lifetime XP, and upgrades into the new map.
+
+<p>Time: O(n) average and worst case for n inventory slots when restoring purchased tools.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -1413,7 +1727,42 @@ Space: O(n + m) average upper bound and worst case.</div>
 <h3>buyUpgrade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">buyUpgrade</span><wbr><span class="parameters">(<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&nbsp;offer)</span></div>
-<div class="block">Buys an eligible upgrade and applies its bonuses immediately.</div>
+<div class="block">Buys an upgrade only after any inventory item it grants can be added.
+
+<p>Time: O(n) average and worst case for n inventory slots when the offer grants an item.<br>
+Space: O(1) average and worst case.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-220a60595c8d78e3d1fb"></a><section class="detail">
+<h3>isHoldingTool</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHoldingTool</span><wbr><span class="parameters">(<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&nbsp;offer)</span></div>
+<div class="block">Checks the selected inventory slot for the specified tool in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7e0229a00521bc6d0f4f"></a><section class="detail">
+<h3>selectedPotion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">selectedPotion</span>()</div>
+<div class="block">Returns the selected potion offer, or null if the player holds something else, in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-f40ba1eb4afbc6a82df7"></a><section class="detail">
+<h3>drinkSelectedPotion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">drinkSelectedPotion</span>()</div>
+<div class="block">Drinks one selected potion and refreshes its effect or heals the player.
+
+<p>An already healthy player keeps the Health Potion.
+
+<p>Time: O(n) average upper bound and worst case for n slots if consuming the last potion frees space for a previously purchased tool.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -1457,7 +1806,7 @@ Space: O(1) average and worst case for the scan.</div>
 <h3>savePlayer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-f1c31eaf1a1436a67142" title="class in org.AngelosAura.app.game">SaveGame.PlayerState</a></span>&nbsp;<span class="element-name">savePlayer</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mapId)</span></div>
-<div class="block">Captures player origins, health, earned XP, and shop purchases.</div>
+<div class="block">Captures player origins, health, earned XP, purchases, and potion durations in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -1470,7 +1819,7 @@ Space: O(1) average and worst case for the scan.</div>
 
 <p>Uses the normal collision-aware placement for both origins in case terrain changed.
 
-<p>Time: O(1) typical and O(n) worst-case placement queries for n map tiles.<br>
+<p>Time: O(s) for s inventory slots plus O(1) typical and O(n) worst-case placement queries for n map tiles.<br>
 Space: O(1) average and worst case, plus collision scratch space.</div>
 </div>
 </section>
@@ -1542,7 +1891,7 @@ Space: O(d + s + p) for restored drops, removal bookkeeping, and door state.</di
 
 <p>Checks the centered footprint against terrain before removing the stack and appending its position to the growable drop array.
 
-<p>Time: Amortized O(1) append and O(n) worst case for n drops when the array grows, plus the overlap query.<br>
+<p>Time: O(s) for s inventory slots, an amortized O(1) append with O(n) worst case for n drops, plus the overlap query.<br>
 Space: O(1) per drop and O(n) temporary capacity when the array grows.</div>
 </div>
 </section>
@@ -1553,6 +1902,24 @@ Space: O(1) per drop and O(n) temporary capacity when the array grows.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a>&gt;</span>&nbsp;<span class="element-name">mobs</span>()</div>
 <div class="block">Returns the live, unmodifiable view of mobs in registration order.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-32779e0e0bebd3156d2c"></a><section class="detail">
+<h3>damageImpacts</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a>, <a href="#api-622d49e33958151331dc" title="class in org.AngelosAura.app.game">GameSession.DamageImpact</a>&gt;</span>&nbsp;<span class="element-name">damageImpacts</span>()</div>
+<div class="block">Returns a read-only view of the latest unexpired impact for each damaged mob.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-54fe4a5a4867583b8837"></a><section class="detail">
+<h3>damageImpactAge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">damageImpactAge</span><wbr><span class="parameters">(<a href="#api-622d49e33958151331dc" title="class in org.AngelosAura.app.game">GameSession.DamageImpact</a>&nbsp;impact)</span></div>
+<div class="block">Returns an impact's age in simulation seconds, or positive infinity if there is no impact.</div>
 </div>
 </section>
 </li>
@@ -1614,10 +1981,10 @@ Space: O(1) per mob and O(n) temporary capacity when the array grows.</div>
 <div class="block">Advances the map simulation for one frame.
 
 <p>Latches input, caps elapsed time, and resolves the player's attack before traversing the mob array. Eligible independent mobs run in two
-ranges, then the hostiles chase or attack after both finish. Pacman uses the unclamped time for scoring and collects pickups along player
-movement.
+ranges, then the hostiles chase or attack after both finish. Old damage impacts expire before the step's combat begins. Pacman uses the
+unclamped time for scoring and checks edge warps after resolving normal movement.
 
-<p>Time: O(n) average and worst-case visits for n mobs, plus movement and combat work.<br>
+<p>Time: O(n + h) average and worst-case visits for n mobs and h prior impacts, plus movement, edge travel, and combat work.<br>
 Space: O(1) orchestration space for the fixed number of tasks.</div>
 </div>
 </section>
@@ -1910,6 +2277,30 @@ Space: O(n) average and worst case for the inventory and stacks.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-5fd7ebbf011a74086468" title="class in org.AngelosAura.app.game">Item</a></span>&nbsp;<span class="element-name">selectedItem</span>()</div>
 <div class="block">Returns the selected stack, or <code>null</code> when the slot is empty.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-769b3c70826417c08ca2"></a><section class="detail">
+<h3>hasFreeSlot</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasFreeSlot</span>()</div>
+<div class="block">Reports whether the inventory has space for a new item stack.
+
+<p>Time: O(n) average upper bound and worst case for n slots.<br>
+Space: O(1) average and worst case.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-9ca5bdcb6ffa08ec389e"></a><section class="detail">
+<h3>canAddPotion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canAddPotion</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="block">Reports whether one potion can fit in an existing stack or an empty slot.
+
+<p>Time: O(n) average upper bound and worst case for n slots.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -2467,7 +2858,7 @@ Space: O(1) extra steering state.</div>
 <a name="api-8dcbbf74c031023901c9"></a><section class="class-description">
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="#api-6c2c1cdeaefa62c44a71" title="class in org.AngelosAura.app.game.mob">Cat</a>, <a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>, <a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></code></dd>
+<dd><code><a href="#api-6c2c1cdeaefa62c44a71" title="class in org.AngelosAura.app.game.mob">Cat</a>, <a href="#api-2cff87d62fb2a497400c" title="class in org.AngelosAura.app.game.mob">Dove</a>, <a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>, <a href="#api-a2a44b53517574ad335c" title="class in org.AngelosAura.app.game.mob">Skeleton</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -2557,11 +2948,31 @@ Space: O(1) extra steering state.</div>
 </section>
 </li>
 <li>
+<a name="api-35b28a510d9eaf608ef3"></a><section class="detail">
+<h3>takesDamage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">takesDamage</span>()</div>
+<div class="block">Returns whether this actor accepts damage in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-4b5b171f7bb38974897d"></a><section class="detail">
 <h3>takeDamage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">takeDamage</span><wbr><span class="parameters">(int&nbsp;damage)</span></div>
-<div class="block">Subtracts damage while keeping health at or above zero.</div>
+<div class="block">Subtracts damage from vulnerable actors and reports any health loss before they can move or respawn.
+
+<p>Time and space: O(1) average and worst case, plus the damage observer.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-bfb85b0e983ddd4488f3"></a><section class="detail">
+<h3>restoreSavedHealth</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">restoreSavedHealth</span><wbr><span class="parameters">(int&nbsp;savedHealth)</span></div>
+<div class="block">Restores saved health within the actor's current bounds.</div>
 </div>
 </section>
 </li>
@@ -3596,9 +4007,9 @@ Space: O(n) average and worst case for the copies.</div>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">SaveGame.PlayerState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mapId, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;position, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;respawn, int&nbsp;health, int&nbsp;earnedXp, <a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a>&nbsp;economy)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">SaveGame.PlayerState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mapId, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;position, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;respawn, int&nbsp;health, int&nbsp;earnedXp, <a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a>&nbsp;economy, float&nbsp;strengthPotionSeconds, float&nbsp;speedPotionSeconds)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Stores the player's room, current and respawn origins, health, earned XP, and upgrades.</div>
+<div class="block">Stores the player's room, positions, health, purchases, and active potion durations.</div>
 </div>
 </section>
 <section class="details">
@@ -3643,7 +4054,23 @@ Space: O(n) average and worst case for the copies.</div>
  int&nbsp;health,
  int&nbsp;earnedXp,
  <a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a>&nbsp;economy)</span></div>
-<div class="block">Validates the player's position and the affordability of the recorded upgrades.</div>
+<div class="block">Creates a player snapshot with no active potion effects in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1fa1f84fa2700d7c8014"></a><section class="detail">
+<h3>PlayerState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PlayerState</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mapId,
+ <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;position,
+ <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;respawn,
+ int&nbsp;health,
+ int&nbsp;earnedXp,
+ <a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a>&nbsp;economy,
+ float&nbsp;strengthPotionSeconds,
+ float&nbsp;speedPotionSeconds)</span></div>
+<div class="block">Validates positions, spending, and finite nonnegative potion durations in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -3776,6 +4203,32 @@ Space: O(n) average and worst case for the copies.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>economy</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-81620c5fb072b0ba836c"></a><section class="detail">
+<h3>strengthPotionSeconds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">strengthPotionSeconds</span>()</div>
+<div class="block">Returns the value of the <code>strengthPotionSeconds</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>strengthPotionSeconds</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-f74a04415d0c3f4e49c4"></a><section class="detail">
+<h3>speedPotionSeconds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">speedPotionSeconds</span>()</div>
+<div class="block">Returns the value of the <code>speedPotionSeconds</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>speedPotionSeconds</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -4098,6 +4551,158 @@ Space: O(n) average and worst case for the restored registry and spawn lookups.<
 <!-- ========= END OF CLASS DATA ========= -->
 </div>
 
+<a name="api-1c5cffa13c3886e3f1d5"></a>
+
+## org.AngelosAura.app.game.content.GameAssets.DoveSpawn
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
+<div class="inheritance">org.AngelosAura.app.game.content.GameAssets.DoveSpawn</div>
+</div>
+</div>
+<a name="api-65ff307763eedc2fdc70"></a><section class="class-description">
+<dl class="notes">
+<dt>Enclosing class:</dt>
+<dd><code><a href="#api-cf941207b9366acefcee" title="class in org.AngelosAura.app.game.content">GameAssets</a></code></dd>
+</dl>
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">GameAssets.DoveSpawn</span>(<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&nbsp;tile, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;texture, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;story)
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Associates Dove’s spawn tile with idle artwork and story text.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-99a16bfc6424af9a843f"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-fc03f76d7a010528e7d0"></a><section class="detail">
+<h3>DoveSpawn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DoveSpawn</span><wbr><span class="parameters">(<a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&nbsp;tile,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;texture,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;story)</span></div>
+<div class="block">Creates an instance of a <code>DoveSpawn</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tile</code> - the value for the <code>tile</code> record component</dd>
+<dd><code>texture</code> - the value for the <code>texture</code> record component</dd>
+<dd><code>story</code> - the value for the <code>story</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-a23c6ddbd59dafe2a7c7"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-ee09ca2f6e45846f587b"></a><section class="detail">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a string representation of this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-68a0f5588be9adbf5d6a"></a><section class="detail">
+<h3>hashCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">hashCode</span>()</div>
+<div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Returns:</dt>
+<dd>a hash code value for this object</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7b259d96cc35f7ac7a16"></a><section class="detail">
+<h3>equals</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>o</code> - the object with which to compare</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if this object is the same as the <code>o</code> argument; <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-0c983abceecc5e3ea327"></a><section class="detail">
+<h3>tile</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a></span>&nbsp;<span class="element-name">tile</span>()</div>
+<div class="block">Returns the value of the <code>tile</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>tile</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-8d91889ab83028e89901"></a><section class="detail">
+<h3>texture</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">texture</span>()</div>
+<div class="block">Returns the value of the <code>texture</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>texture</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-4c6872a5d6d548a37769"></a><section class="detail">
+<h3>story</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">story</span>()</div>
+<div class="block">Returns the value of the <code>story</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>story</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
 <a name="api-80beba60a71cc5865250"></a>
 
 ## org.AngelosAura.app.game.content.GameAssets.ItemArtwork
@@ -4271,7 +4876,7 @@ Space: O(n) average and worst case for the restored registry and spawn lookups.<
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">GameAssets.MapDefinition</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path, boolean&nbsp;spawnCat, int&nbsp;spawnAreaSize, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&gt;&nbsp;teleports, <a href="#api-5576fe77bcf077b5a577" title="class in org.AngelosAura.app.game.content">GameAssets.SkeletonSpawn</a>&nbsp;skeleton, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-26dfdb75a95114c1cc91" title="class in org.AngelosAura.app.game">Mob.Waypoint</a>&gt;&gt;&nbsp;catPatrols, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;playerSpawn, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;mazeSkeletonTexture, <a href="#api-40ab65160e0a38eb26da" title="class in org.AngelosAura.app.game.map.tree">TreeMazePuzzle</a>&nbsp;mazePuzzle, <a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&nbsp;completionTeleport, boolean&nbsp;showMinimap, <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;pacman)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">GameAssets.MapDefinition</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path, boolean&nbsp;spawnCat, int&nbsp;spawnAreaSize, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&gt;&nbsp;teleports, <a href="#api-5576fe77bcf077b5a577" title="class in org.AngelosAura.app.game.content">GameAssets.SkeletonSpawn</a>&nbsp;skeleton, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-26dfdb75a95114c1cc91" title="class in org.AngelosAura.app.game">Mob.Waypoint</a>&gt;&gt;&nbsp;catPatrols, <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;playerSpawn, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;mazeSkeletonTexture, <a href="#api-40ab65160e0a38eb26da" title="class in org.AngelosAura.app.game.map.tree">TreeMazePuzzle</a>&nbsp;mazePuzzle, <a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&nbsp;completionTeleport, boolean&nbsp;showMinimap, <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;pacman, <a href="#api-1c5cffa13c3886e3f1d5" title="class in org.AngelosAura.app.game.content">GameAssets.DoveSpawn</a>&nbsp;dove)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Holds a map's spawn, mobs, display settings, transitions, and either a TMX path or a generated maze.</div>
 </div>
@@ -4283,6 +4888,30 @@ Space: O(n) average and worst case for the restored registry and spawn lookups.<
 <a name="api-97d851119ebce4d04c80"></a><section class="constructor-details">
 <h2>Constructor Details</h2>
 <ul class="member-list">
+<li>
+<a name="api-80b364e5c3efd9e9faa2"></a><section class="detail">
+<h3>MapDefinition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MapDefinition</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path,
+ boolean&nbsp;spawnCat,
+ int&nbsp;spawnAreaSize,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#api-7e780d9b855adc059ce6" title="enum class in org.AngelosAura.app">GameTuning.Setting</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;tuning,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&gt;&nbsp;teleports,
+ <a href="#api-5576fe77bcf077b5a577" title="class in org.AngelosAura.app.game.content">GameAssets.SkeletonSpawn</a>&nbsp;skeleton,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-26dfdb75a95114c1cc91" title="class in org.AngelosAura.app.game">Mob.Waypoint</a>&gt;&gt;&nbsp;catPatrols,
+ <a href="#api-06fb0542be9f28fe60de" title="class in org.AngelosAura.app.game.content">GameAssets.PlayerSpawn</a>&nbsp;playerSpawn,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;mazeSkeletonTexture,
+ <a href="#api-40ab65160e0a38eb26da" title="class in org.AngelosAura.app.game.map.tree">TreeMazePuzzle</a>&nbsp;mazePuzzle,
+ <a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&nbsp;completionTeleport,
+ boolean&nbsp;showMinimap,
+ <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;pacman)</span></div>
+<div class="block">Creates a map without Dove.
+
+<p>Time: O(n) average and O(n²) worst case for n tuning, teleport, and patrol entries.<br>
+Space: O(n) average and worst case for the copies.</div>
+</div>
+</section>
+</li>
 <li>
 <a name="api-3dae12dfdc0c0446b496"></a><section class="detail">
 <h3>MapDefinition</h3>
@@ -4366,7 +4995,7 @@ Space: O(n) average and worst case for the copies.</div>
 </section>
 </li>
 <li>
-<a name="api-80b364e5c3efd9e9faa2"></a><section class="detail">
+<a name="api-a61897e1df63ee9b1aae"></a><section class="detail">
 <h3>MapDefinition</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MapDefinition</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path,
@@ -4381,7 +5010,8 @@ Space: O(n) average and worst case for the copies.</div>
  <a href="#api-40ab65160e0a38eb26da" title="class in org.AngelosAura.app.game.map.tree">TreeMazePuzzle</a>&nbsp;mazePuzzle,
  <a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a>&nbsp;completionTeleport,
  boolean&nbsp;showMinimap,
- <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;pacman)</span></div>
+ <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;pacman,
+ <a href="#api-1c5cffa13c3886e3f1d5" title="class in org.AngelosAura.app.game.content">GameAssets.DoveSpawn</a>&nbsp;dove)</span></div>
 <div class="block">Snapshots a map definition's tuning, teleports, and cat patrols.
 
 <p>Uses an immutable map for tuning and immutable lists to retain trigger and checkpoint order.
@@ -4611,6 +5241,19 @@ Space: O(n) for the copies.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>pacman</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-57f81466a9eebc1772e9"></a><section class="detail">
+<h3>dove</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-1c5cffa13c3886e3f1d5" title="class in org.AngelosAura.app.game.content">GameAssets.DoveSpawn</a></span>&nbsp;<span class="element-name">dove</span>()</div>
+<div class="block">Returns the value of the <code>dove</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>dove</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -5274,7 +5917,17 @@ Space: O(n) for the merged settings.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&gt;</span>&nbsp;<span class="element-name">mobTextures</span>()</div>
 <div class="block">Returns the selected map's mob artwork paths by texture key.
 
-<p>Starts with the optional directional player artwork, then adds the base player and cat artwork and the map's skeleton artwork if present.</div>
+<p>Starts with the optional directional player artwork, then adds the base player and cat artwork and the map's skeleton artwork and Dove
+artwork if present.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-c5bb7ad7755a6c4a5100"></a><section class="detail">
+<h3>doveSpawn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-1c5cffa13c3886e3f1d5" title="class in org.AngelosAura.app.game.content">GameAssets.DoveSpawn</a></span>&nbsp;<span class="element-name">doveSpawn</span>()</div>
+<div class="block">Returns the selected map’s optional Dove spawn in O(1) average and worst-case time and space.</div>
 </div>
 </section>
 </li>
@@ -6512,6 +7165,111 @@ Space: O(n) rectangles and up to O(n) layer traversal stack.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 </div>
 
+<a name="api-c57f7a38d6302549d1a9"></a>
+
+## org.AngelosAura.app.game.map.memoization.Calculator
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance">org.AngelosAura.app.game.map.memoization.Calculator</div>
+</div>
+<a name="api-c2020b6c649d4455e2c3"></a><section class="class-description">
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">Calculator</span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">Stores and evaluates the arithmetic typed into the Memoization calculator.
+
+<p>A bounded text buffer holds two signed whole numbers and one operator, matching the form of a door clue. The calculator evaluates those numbers
+directly and uses up to 34 significant digits for division.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-8ae94c2b5996539c3003"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-b023e5cf7a4f4a70182a"></a><section class="detail">
+<h3>Calculator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Calculator</span>()</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-e2f77f2c755782a96b4c"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-bb984254bc5cbf5729a0"></a><section class="detail">
+<h3>edit</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">edit</span><wbr><span class="parameters">(char&nbsp;key)</span></div>
+<div class="block">Appends an arithmetic character or erases the last character in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-b325a8d40627a1699198"></a><section class="detail">
+<h3>evaluate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">evaluate</span>()</div>
+<div class="block">Evaluates the typed expression or displays a message when the calculation is invalid.
+
+<p>The pattern separates the operator from the signed operands, and decimal arithmetic keeps whole-number results exact. Division uses 34
+significant digits if rounding is needed.
+
+<p>Time: O(1) average and worst case with the fixed 48-character input limit.<br>
+Space: O(1) average and worst case with the same limit.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-faae4b0e0f066a544528"></a><section class="detail">
+<h3>clear</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clear</span>()</div>
+<div class="block">Clears the expression and result in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-5041cec606bc09e42980"></a><section class="detail">
+<h3>input</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">input</span>()</div>
+<div class="block">Copies the current expression in linear time and space in its length.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-5595b9327f8a1644385a"></a><section class="detail">
+<h3>result</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">result</span>()</div>
+<div class="block">Returns the last result or error in constant time and space.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
 <a name="api-ac8fe33dd631a184eba1"></a>
 
 ## org.AngelosAura.app.game.map.memoization.MemoizationPuzzle.Door
@@ -7427,7 +8185,7 @@ Space: O(n) average and worst case for the immutable snapshots.</div>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">PacmanRun</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Tracks timed maze objectives and collectable XP on the player's reachable tile grid.
+<div class="block">Tracks timed maze objectives, collectable XP, and edge teleports on the player's reachable tile grid.
 
 <p>Bit sets index reachable cells, touched orbs, and carried keys. Five locations start at authored cells and move when carried keys are lost.
 
@@ -7478,7 +8236,7 @@ Space: O(n) average and worst case for the grid.</div>
  <a href="#api-938a8ff74ee7cd899f8e" title="class in org.AngelosAura.app.game.map.pacman">PacmanRun.Rules</a>&nbsp;rules,
  <a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a>&nbsp;exit,
  <a href="#api-ae9bd7b1435246973e01" title="class in org.AngelosAura.app.game">Inventory</a>&nbsp;inventory)</span></div>
-<div class="block">Finds the entrance's connected component and checks that all objectives are reachable.
+<div class="block">Finds the entrance's connected component, including its edges, and checks that all objectives are reachable.
 
 <p>Uses the same footprint and swept edges as normal movement. The entrance itself is collected during the first gameplay frame.
 
@@ -7495,6 +8253,26 @@ Space: O(n) average and worst case for the bit sets and temporary queue.</div>
 <a name="api-196dbf1327d0073d48db"></a><section class="method-details">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<a name="api-1d6af3ac4ccad1bd245b"></a><section class="detail">
+<h3>tryEdgeWarp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-1b2e6ae7074e0530377a" title="class in org.AngelosAura.app.game.map">MapTeleport.Tile</a></span>&nbsp;<span class="element-name">tryEdgeWarp</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y,
+ int&nbsp;dx,
+ int&nbsp;dy,
+ <a href="#api-f09e29b9ab09dabc5d95" title="class in org.AngelosAura.app.game.map">TileCollisions.MobCollisions</a>&nbsp;collisions)</span></div>
+<div class="block">Chooses a reachable landing on the opposite side when the player presses outward from the map boundary.
+
+<p>The first warp with a locked gate caches the perimeter of the player's connected component. Reservoir sampling gives every eligible tile the
+same chance. Holding outward at the landing is suppressed until the player stops pressing against the edge.
+
+<p>Time: O(e) average and worst case for e reachable edge tiles after caching, plus O(n) grid work and collision queries on the first
+locked-gate warp for n map tiles.<br>
+Space: O(e) for cached edges and O(n) transient space for the initial reachability search.</div>
+</div>
+</section>
+</li>
 <li>
 <a name="api-984cd44b500e0f8bfb7e"></a><section class="detail">
 <h3>spawnEnemies</h3>
@@ -9318,6 +10096,110 @@ Space: O(1) average and worst-case steering state, plus the route and collision 
 <!-- ========= END OF CLASS DATA ========= -->
 </div>
 
+<a name="api-2cff87d62fb2a497400c"></a>
+
+## org.AngelosAura.app.game.mob.Dove
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">org.AngelosAura.app.game.Mob</a>
+<div class="inheritance">org.AngelosAura.app.game.mob.Dove</div>
+</div>
+</div>
+<a name="api-029c937fbd982367600a"></a><section class="class-description">
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">Dove</span>
+<span class="extends-implements">extends <a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></span></div>
+<div class="block">Represents a stationary, invulnerable villager who shares a story.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-84a2e0cba92306a88c15"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-c36b78de678379fee0d5"></a><section class="detail">
+<h3>Dove</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Dove</span><wbr><span class="parameters">(float&nbsp;x,
+ float&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;story)</span></div>
+<div class="block">Places Dove and retains the story in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-174a729b069b75bfa38b"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-0e042650777495c06d7a"></a><section class="detail">
+<h3>story</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">story</span>()</div>
+<div class="block">Returns the story in O(1) average and worst-case time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-7285a9fb0abbe5b64ee2"></a><section class="detail">
+<h3>takesDamage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">takesDamage</span>()</div>
+<div class="block">Makes Dove immune to damage in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="#api-35b28a510d9eaf608ef3">takesDamage</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-3499052b1935a65eca97"></a><section class="detail">
+<h3>textureId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">textureId</span>()</div>
+<div class="block">Selects the idle artwork in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="#api-69237e72dbbcc78e15fc">textureId</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<a name="api-05f1baca03cd63beac88"></a><section class="detail">
+<h3>onSimulationStep</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onSimulationStep</span><wbr><span class="parameters">(float&nbsp;seconds)</span></div>
+<div class="block">Keeps Dove at the spawn position in O(1) average and worst-case time and space.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="#api-89e6b11c01d6bd3c31e3">onSimulationStep</a></code>&nbsp;in class&nbsp;<code><a href="#api-dbc2524067db8988bfb1" title="class in org.AngelosAura.app.game">Mob</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
 <a name="api-c2cb144e3a1971e6cdee"></a>
 
 ## org.AngelosAura.app.game.mob.Player.Animation
@@ -9503,6 +10385,30 @@ not permitted.)</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<a name="api-4feccecb351ae057ab58"></a><section class="field-details">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-183430560baf7b180c09"></a><section class="detail">
+<h3>POTION_DURATION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">POTION_DURATION</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a>Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <a name="api-5f9fae40e94ef07c247e"></a><section class="constructor-details">
@@ -9594,7 +10500,35 @@ not permitted.)</div>
 <h3>swordDamage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">swordDamage</span>()</div>
-<div class="block">Returns sword damage after applying lifetime XP and strength bonuses.</div>
+<div class="block">Returns sword damage with permanent bonuses and the active Strength Potion in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-ea3a8c5c700364886c08"></a><section class="detail">
+<h3>strengthPotionSeconds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">strengthPotionSeconds</span>()</div>
+<div class="block">Returns the remaining Strength Potion duration in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1acc0e77e187295acd8e"></a><section class="detail">
+<h3>speedPotionSeconds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">speedPotionSeconds</span>()</div>
+<div class="block">Returns the remaining Speed Potion duration in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-e0a1addaa6e1a2cd4bd6"></a><section class="detail">
+<h3>setPotionTimers</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPotionTimers</span><wbr><span class="parameters">(float&nbsp;strengthSeconds,
+ float&nbsp;speedSeconds)</span></div>
+<div class="block">Sets the active potion timers in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -9604,6 +10538,15 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#api-ef9e2256a553446e5cc1" title="class in org.AngelosAura.app.game.map">MapTeleport</a></span>&nbsp;<span class="element-name">takeTeleport</span>()</div>
 <div class="block">Returns the pending teleport once and clears it.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-ace42ba0925804b99b10"></a><section class="detail">
+<h3>hasPendingTeleport</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasPendingTeleport</span>()</div>
+<div class="block">Reports whether movement crossed a map transition in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -9631,7 +10574,20 @@ not permitted.)</div>
 <h3>resetMovement</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resetMovement</span>()</div>
-<div class="block">Clears movement and pending teleport state after placement while preserving facing.</div>
+<div class="block">Clears movement and pending teleport state after placement while preserving facing in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-fa07c1e4222b9082357e"></a><section class="detail">
+<h3>continueAcrossEdge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">continueAcrossEdge</span><wbr><span class="parameters">(int&nbsp;x,
+ int&nbsp;y)</span></div>
+<div class="block">Places the player across a wrapped edge and restores the velocity from the last movement step.
+
+<p>Time: O(1) average and worst case.<br>
+Space: O(1) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -9682,7 +10638,10 @@ not permitted.)</div>
 <div class="block">Advances the player's position and velocity for the elapsed time.
 
 <p>Normalizes input and integrates a constant-acceleration ramp followed by travel at the target velocity. Clamps the destination to the map
-and clears velocity on each blocked axis. Time: O(1) average and worst case beyond movement collision and trigger checks.<br>
+and clears velocity on each blocked axis. Keeps the velocity just before the boundary clamp so edge warps can carry it across. Potion timers
+advance only during simulation.
+
+<p>Time: O(1) average and worst case beyond movement collision and trigger checks.<br>
 Space: O(1) average and worst case beyond movement scratch.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -9973,7 +10932,9 @@ its sampling settings independent of actor and item artwork.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;assetsRoot)</span></div>
 <div class="block">Snapshots the item artwork registry.
 
-<p>Stores an immutable map by item ID so callers resolve both artwork variants from the same definition.</div>
+<p>Stores an immutable map by item ID so callers resolve both artwork variants from the same definition. Time: O(n) average and O(n²) worst
+case for n item definitions.<br>
+Space: O(n) average and worst case.</div>
 </div>
 </section>
 </li>
@@ -10018,6 +10979,30 @@ its sampling settings independent of actor and item artwork.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.badlogic.gdx.graphics.Texture</span>&nbsp;<span class="element-name">memoizationScroll</span>()</div>
 <div class="block">Returns the authored scroll.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-1b422002964314018e45"></a><section class="detail">
+<h3>memoizationPaper</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.badlogic.gdx.graphics.Texture</span>&nbsp;<span class="element-name">memoizationPaper</span>()</div>
+<div class="block">Returns the authored paper, loading it once on demand.
+
+<p>Time: O(1) average and O(n) worst case for n cached paths, plus first-use decoding.<br>
+Space: O(p) average and worst case for p pixels on first use.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-0cf2f742f491e7f5944d"></a><section class="detail">
+<h3>memoizationCalculator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.badlogic.gdx.graphics.Texture</span>&nbsp;<span class="element-name">memoizationCalculator</span>()</div>
+<div class="block">Returns the authored calculator, loading it once on demand.
+
+<p>Time: O(1) average and O(n) worst case for n cached paths, plus first-use decoding.<br>
+Space: O(p) average and worst case for p pixels on first use.</div>
 </div>
 </section>
 </li>
@@ -10889,6 +11874,32 @@ Space: O(d) for the text layout and O(1) slot traversal state.</div>
 </section>
 </li>
 <li>
+<a name="api-ea7e8943097f761dddea"></a><section class="detail">
+<h3>renderDovePrompt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderDovePrompt</span><wbr><span class="parameters">(int&nbsp;slots)</span></div>
+<div class="block">Centers Dove’s interaction prompt just above the inventory row.
+
+<p>Uses the same slot height as the inventory and shrinks the text to fit narrow windows. Time: O(1) average and worst case for the fixed
+prompt.<br>
+Space: O(1) average and worst case for the reused glyph layout.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-8e0ea2dd7d3a505f20c6"></a><section class="detail">
+<h3>slotAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">slotAt</span><wbr><span class="parameters">(int&nbsp;x,
+ int&nbsp;y,
+ int&nbsp;width,
+ int&nbsp;height,
+ int&nbsp;count)</span></div>
+<div class="block">Finds the inventory slot under a top-left window coordinate in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
 <a name="api-7e10ea4009cd84f5d688"></a><section class="detail">
 <h3>statsBounds</h3>
 <div class="horizontal-scroll">
@@ -11196,9 +12207,9 @@ Space: O(1) beyond the shared sprite and drawing resources.</div>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">MemoizationHud</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements com.badlogic.gdx.utils.Disposable</span></div>
-<div class="block">Draws numbered dungeon doors and their interactive password scrolls.
+<div class="block">Draws numbered dungeon doors and the scroll, paper, and calculator.
 
-<p>World labels share the terrain camera. The modal lays text over the existing parchment sprite in screen space.
+<p>World labels share the terrain camera. The puzzle workspace lays text over authored sprites in screen space.
 
 <p>Time: O(d + n) average and worst case for d doors and n displayed characters.<br>
 Space: O(n) for glyph layout and fixed graphics resources.</div>
@@ -11244,20 +12255,23 @@ Space: O(n) average and worst case for the font layout.</div>
 </section>
 </li>
 <li>
-<a name="api-7f41beba703e1f9bf99d"></a><section class="detail">
-<h3>renderScroll</h3>
+<a name="api-318884e622629ac42f77"></a><section class="detail">
+<h3>renderWorkspace</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderScroll</span><wbr><span class="parameters">(<a href="#api-4a3cd109e8718f2fab8c" title="class in org.AngelosAura.app.game.map.memoization">MemoizationPuzzle</a>&nbsp;puzzle,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderWorkspace</span><wbr><span class="parameters">(<a href="#api-4a3cd109e8718f2fab8c" title="class in org.AngelosAura.app.game.map.memoization">MemoizationPuzzle</a>&nbsp;puzzle,
  int&nbsp;number,
  int[]&nbsp;digits,
  int&nbsp;selected,
- boolean&nbsp;incorrect)</span></div>
-<div class="block">Presents the clue, editable tumblers, and unlock feedback.
+ boolean&nbsp;incorrect,
+ boolean&nbsp;showPaper,
+ int&nbsp;notebookDoor,
+ <a href="#api-c57f7a38d6302549d1a9" title="class in org.AngelosAura.app.game.map.memoization">Calculator</a>&nbsp;calculator,
+ boolean&nbsp;calculatorFocused)</span></div>
+<div class="block">Draws the scroll in the upper area and any available tools below it.
 
-<p>Fits the authored scroll to the viewport without stretching it and keeps text inside the central parchment.
-
-<p>Time: O(n) average and worst case for n displayed characters, plus texture loading on first use.<br>
-Space: O(n) for the text and glyph layout, plus drawing resources.</div>
+<p>The workspace preserves the artwork proportions and shows the current keyboard focus. Time: O(n) average and worst case for n displayed
+characters, plus texture loading on first use.<br>
+Space: O(n) average and worst case for text and glyph layout, plus drawing resources.</div>
 </div>
 </section>
 </li>
@@ -11269,7 +12283,48 @@ Space: O(n) for the text and glyph layout, plus drawing resources.</div>
  int&nbsp;pointerY,
  int&nbsp;width,
  int&nbsp;height)</span></div>
-<div class="block">Maps the left arrow, digit, and right arrow to decrement, select, and increment.</div>
+<div class="block">Maps the centered scroll's arrows and digits to tumbler actions in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-fb3122240bfda1e10360"></a><section class="detail">
+<h3>tumblerAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="#api-54c7908db7bf67cbec0e" title="class in org.AngelosAura.app.presentation.ui">MemoizationHud.TumblerClick</a></span>&nbsp;<span class="element-name">tumblerAt</span><wbr><span class="parameters">(int&nbsp;pointerX,
+ int&nbsp;pointerY,
+ int&nbsp;width,
+ int&nbsp;height,
+ boolean&nbsp;hasTools)</span></div>
+<div class="block">Maps the scroll's arrows and digits in either layout in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-3970edbbeba55c687855"></a><section class="detail">
+<h3>scrollContains</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">scrollContains</span><wbr><span class="parameters">(int&nbsp;x,
+ int&nbsp;y,
+ int&nbsp;width,
+ int&nbsp;height,
+ boolean&nbsp;hasTools)</span></div>
+<div class="block">Checks whether the pointer is inside the visible scroll in constant time and space.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-a5522e5cad873acf9be9"></a><section class="detail">
+<h3>toolAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a></span>&nbsp;<span class="element-name">toolAt</span><wbr><span class="parameters">(int&nbsp;x,
+ int&nbsp;y,
+ int&nbsp;width,
+ int&nbsp;height,
+ boolean&nbsp;hasScroll,
+ boolean&nbsp;showPaper,
+ boolean&nbsp;showCalculator)</span></div>
+<div class="block">Returns the available tool under the pointer in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -11345,17 +12400,33 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-d924ffc998c18f414f0a"></a><section class="detail">
+<a name="api-40376c25b8f47bcc3961"></a><section class="detail">
 <h3>render</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">render</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;entries,
  int&nbsp;selected,
  boolean&nbsp;overlay,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;status)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;status,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;escapeAction)</span></div>
 <div class="block">Draws the title, entries, operation status, and keyboard instructions.
 
-<p>Sets the viewport to the full window and shares the current screen projection between the background and text.</div>
+<p>Sets the viewport to the full window and shares the current screen projection between the background and text.
+
+<p>Time: O(n) average and worst case for n displayed characters.<br>
+Space: O(n) average and worst case for text layout and drawing buffers.</div>
+</div>
+</section>
+</li>
+<li>
+<a name="api-645153e2a58f87b2bba7"></a><section class="detail">
+<h3>renderDoveDialog</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderDoveDialog</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;story)</span></div>
+<div class="block">Draws Dove’s story over the world.
+
+<p>Wraps the story within the panel’s text area. Time: O(n) average and worst case for n displayed characters.<br>
+Space: O(n) average and worst case for text layout and drawing buffers.</div>
 </div>
 </section>
 </li>
@@ -11417,10 +12488,11 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">UpgradeHud</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements com.badlogic.gdx.utils.Disposable</span></div>
-<div class="block">Draws the XP shop, scratch notebook, and shortcuts for owned tools.
+<div class="block">Draws the XP shop and inventory shortcuts.
 
-<p>Both panels use a fixed logical canvas centered and scaled to the current window. Time: O(n) average and worst case for n visible text
-characters.<br>
+<p>The panels use a fixed logical canvas centered and scaled to the current window.
+
+<p>Time: O(n) average and worst case for n visible text characters.<br>
 Space: O(n) average and worst case for text layout and fixed renderer state.</div>
 </div>
 </section>
@@ -11448,37 +12520,28 @@ Space: O(n) average and worst case for text layout and fixed renderer state.</di
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<a name="api-f690d048113be914acf9"></a><section class="detail">
+<a name="api-021faf61809194dcd38e"></a><section class="detail">
 <h3>renderShop</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderShop</span><wbr><span class="parameters">(<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&nbsp;tool,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderShop</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#api-85caa4d5d7f152465389" title="enum class in org.AngelosAura.app.game">Economy.Offer</a>&gt;&nbsp;offers,
  <a href="#api-fb9360ba39c3d85300d1" title="class in org.AngelosAura.app.game">Economy</a>&nbsp;economy,
- int&nbsp;availableXp)</span></div>
-<div class="block">Draws the three offers with their affordability and a continue row.</div>
+ int&nbsp;availableXp,
+ <a href="#api-ae9bd7b1435246973e01" title="class in org.AngelosAura.app.game">Inventory</a>&nbsp;inventory)</span></div>
+<div class="block">Draws the available XP, upgrade offers, and shop controls.
+
+<p>Time: O(n + p s) average upper bound and worst case for n characters, p potion offers, and s inventory slots.<br>
+Space: O(n) average and worst case for text layout.</div>
 </div>
 </section>
 </li>
 <li>
-<a name="api-282e67cbbd11ab8d65a3"></a><section class="detail">
+<a name="api-1e6112e50120c61aa412"></a><section class="detail">
 <h3>shopRowAt</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">shopRowAt</span><wbr><span class="parameters">(int&nbsp;x,
- int&nbsp;y)</span></div>
-<div class="block">Finds the shop row under a pointer in top-left window coordinates.</div>
-</div>
-</section>
-</li>
-<li>
-<a name="api-d6841e8c50e87fc960b1"></a><section class="detail">
-<h3>renderNotebook</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">renderNotebook</span><wbr><span class="parameters">(<a href="#api-4a3cd109e8718f2fab8c" title="class in org.AngelosAura.app.game.map.memoization">MemoizationPuzzle</a>&nbsp;puzzle,
- int&nbsp;selected,
- int&nbsp;openDoor)</span></div>
-<div class="block">Draws the notebook around the selected row and shows the clue from an open scroll.
-
-<p>Time: O(n) average and worst case for n displayed characters in up to six rows.<br>
-Space: O(n) average and worst case for text layout.</div>
+ int&nbsp;y,
+ int&nbsp;offerCount)</span></div>
+<div class="block">Finds the shop row under a pointer in top-left window coordinates in constant time and space.</div>
 </div>
 </section>
 </li>
@@ -11863,6 +12926,81 @@ stable goal and tuning produce a polynomial ease-out.</div>
 </div>
 </section>
 </li>
+<li>
+<a name="api-ffa213c174cc61f12717"></a><section class="detail">
+<h3>setDamageShakeAge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setDamageShakeAge</span><wbr><span class="parameters">(float&nbsp;seconds)</span></div>
+<div class="block">Sets the age of the last player hit for the render-only camera shake.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+<!-- ========= END OF CLASS DATA ========= -->
+</div>
+
+<a name="api-73709131db25580e9155"></a>
+
+## org.AngelosAura.app.presentation.world.WorldEffects
+
+<div>
+<!-- ======== START OF CLASS DATA ======== -->
+<div class="header">
+
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance">org.AngelosAura.app.presentation.world.WorldEffects</div>
+</div>
+<a name="api-a70db58f604a6bffc7eb"></a><section class="class-description">
+<hr>
+<div class="horizontal-scroll">
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">WorldEffects</span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">Draws health warnings, potion motes, and damage sparks with translucent primitives.</div>
+</div>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<a name="api-a08bb13ac014adcf1c2b"></a><section class="constructor-details">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-8e1de81108db6bed1de0"></a><section class="detail">
+<h3>WorldEffects</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">WorldEffects</span>()</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<a name="api-a387237c78983420ae7b"></a><section class="method-details">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<a name="api-0f0bd23476a03899bffd"></a><section class="detail">
+<h3>drawScreen</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawScreen</span><wbr><span class="parameters">(com.badlogic.gdx.graphics.glutils.ShapeRenderer&nbsp;shapes,
+ <a href="#api-3dc3a4d7766f5c396958" title="class in org.AngelosAura.app.game.mob">Player</a>&nbsp;player)</span></div>
+<div class="block">Draws soft screen-edge bands in a normalized screen projection before the HUD is drawn.
+
+<p>Each potion uses all four edges when active alone. When both are active, each gets a different pair of edges.
+
+<p>Time: O(1) average and worst case for a fixed number of bands.<br>
+Space: O(1) average and worst case beyond the drawing buffer.</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -12130,7 +13268,8 @@ implements com.badlogic.gdx.utils.Disposable</span></div>
 <p>Reuses the active projection and translates its center for each room. Scissors isolate the adjoining halves, including when two rooms reuse
 the same renderer. Each pass draws its room's ground XP and sorts the translated player and sword against local scenery.
 
-<p>Time: O(n + v log v) average upper bound and worst case for n visited scene entries and v visible actors, plus drawing.<br>
+<p>Time: O(n + h + v log v) average and O(n + h + v h + v log v) worst case for n visited scene entries, h impacts, and v visible actors, plus
+drawing.<br>
 Space: O(v) reusable scene scratch plus fixed camera and clip state.</div>
 </div>
 </section>
@@ -12344,7 +13483,10 @@ applied as their sessions open.</div>
 <h3>create</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">create</span>()</div>
-<div class="block">Initializes shared textures, menus, and the transition overlay.</div>
+<div class="block">Initializes shared renderers and registers the tools' typed input handler.
+
+<p>Time: O(n) average and worst case for n map entries, plus asset loading.<br>
+Space: O(n) average and worst case for map entries, plus rendering resources.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>create</code>&nbsp;in interface&nbsp;<code>com.badlogic.gdx.ApplicationListener</code></dd>
@@ -12377,9 +13519,9 @@ applied as their sessions open.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">render</span>()</div>
 <div class="block">Advances and draws one desktop frame.
 
-<p>Advances the transition or polls input and runs simulation, then follows the player and renders the world, map-enabled minimap, HUD,
-diagnostics, and fade. Shops, notebooks, and door scrolls consume gameplay input while visible. Records phase durations in rolling timing
-windows.
+<p>Advances the transition or polls input and runs simulation, then follows the player and renders the world, screen effects, map-enabled
+minimap, HUD, diagnostics, and fade. Shops, calculators, notebooks, door scrolls, and Dove’s story consume gameplay input while visible.
+Records phase durations in rolling timing windows.
 
 <p>Time: Depends on the active simulation and render passes, with O(n) drawing for n guide waypoints.<br>
 Space: O(1) average and worst case beyond simulation, path search, and drawing scratch.</div>
