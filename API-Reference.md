@@ -13123,7 +13123,10 @@ Space: O(d) for the reusable text layout, plus owned textures and drawing resour
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">InventoryHud</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;ui,
  <a href="#api-9b7e5fe1f365cb8f384e" title="class in org.AngelosAura.app.presentation.assets">GameTextures</a>&nbsp;itemTextures)</span></div>
-<div class="block">Loads the authored UI sprites and borrows the shared item artwork cache.</div>
+<div class="block">Loads the three inventory sprites and borrows the shared item artwork cache.
+
+<p>Time: O(p) average and worst case for p decoded pixels, plus file parsing.<br>
+Space: O(p) average and worst case for the loaded textures.</div>
 </div>
 </section>
 </li>
