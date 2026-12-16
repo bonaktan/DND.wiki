@@ -7904,8 +7904,9 @@ Space: O(n) rectangles and up to O(n) layer traversal stack.</div>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Stores and evaluates the arithmetic typed into the Memoization calculator.
 
-<p>A bounded text buffer holds two signed whole numbers and one operator, matching the form of a door clue. The calculator evaluates those numbers
-directly and uses up to 34 significant digits for division.</div>
+<p>A bounded text buffer holds signed whole numbers and arithmetic operators. Evaluation keeps a running sum and the current product or quotient.
+
+<p>Space: O(1) average and worst case with the fixed 48-character input limit.</div>
 </div>
 </section>
 <section class="details">
@@ -7947,8 +7948,8 @@ directly and uses up to 34 significant digits for division.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">evaluate</span>()</div>
 <div class="block">Evaluates the typed expression or displays a message when the calculation is invalid.
 
-<p>The pattern separates the operator from the signed operands, and decimal arithmetic keeps whole-number results exact. Division uses 34
-significant digits if rounding is needed.
+<p>A matcher scans signed operands in order. The current term absorbs multiplication and division before it is added to the running total.
+Within each precedence level, operators are evaluated left to right. Division rounds to 34 significant digits when needed.
 
 <p>Time: O(1) average and worst case with the fixed 48-character input limit.<br>
 Space: O(1) average and worst case with the same limit.</div>
